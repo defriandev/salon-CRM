@@ -1,0 +1,189 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  OWNER
+  ADMIN
+  THERAPIST
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum ReminderType {
+  CONFIRM
+  H_MINUS_1
+  RE_TREATMENT
+}
+
+enum ReminderStatus {
+  QUEUED
+  SENT
+  FAILED
+}
+
+model Clinic {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  tagline     String?  // Slogan atau deskripsi singkat klinik
+  address     String?  // Alamat fisik klinik
+  waNumber    String
+  openTime    String   @default("09:00") // Format "HH:mm"
+  closeTime   String   @default("20:00") // Format "HH:mm"
+  createdAt   DateTime @default(now())
+
+  // Relations
+  users       User[]
+  services    Service[]
+  therapists  Therapist[]
+  patients    Patient[]
+  bookings    Booking[]
+  waReminders WaReminder[]
+
+  @@map("clinics")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  clinicId     String
+  clinic       Clinic    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name         String
+  email        String    @unique
+  passwordHash String
+  role         UserRole  @default(ADMIN)
+  createdAt    DateTime  @default(now())
+
+  @@index([clinicId])
+  @@map("users")
+}
+
+model Service {
+  id              String    @id @default(cuid())
+  clinicId        String
+  clinic          Clinic    @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name            String
+  description     String?   // Penjelasan manfaat treatment untuk orang awam
+  category        String    // e.g. "Facial", "Laser", "Peeling", "Anti-Aging"
+  durationMinutes Int
+  price           Float
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+
+  // Relations
+  bookings        Booking[]
+
+  @@index([clinicId])
+  @@map("services")
+}
+
+model Therapist {
+  id               String            @id @default(cuid())
+  clinicId         String
+  clinic           Clinic            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name             String
+  specialty        String            // e.g. "Laser & Peeling", "Facial & Gua Sha"
+  workDays         Json              // e.g. ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"]
+  isActive         Boolean           @default(true)
+  createdAt        DateTime          @default(now())
+
+  // Relations
+  bookings         Booking[]
+  treatmentRecords TreatmentRecord[]
+
+  @@index([clinicId])
+  @@map("therapists")
+}
+
+model Patient {
+  id               String            @id @default(cuid())
+  clinicId         String
+  clinic           Clinic            @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  name             String
+  waPhone          String            // format: "08123456789" / "628123456789"
+  skinType         String?           // e.g. "Kombinasi", "Kering & Sensitif", "Acne-prone"
+  allergies        String?           // e.g. "Alergi Fragrance", "Tidak ada"
+  lastVisitAt      DateTime?
+  createdAt        DateTime          @default(now())
+
+  // Relations
+  bookings         Booking[]
+  treatmentRecords TreatmentRecord[]
+
+  @@unique([clinicId, waPhone])
+  @@index([clinicId])
+  @@map("patients")
+}
+
+model Booking {
+  id              String           @id @default(cuid())
+  clinicId        String
+  clinic          Clinic           @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  patientId       String
+  patient         Patient          @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  serviceId       String
+  service         Service          @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  therapistId     String
+  therapist       Therapist        @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  startAt         DateTime
+  endAt           DateTime
+  status          BookingStatus    @default(PENDING)
+  totalPrice      Float
+  notes           String?
+  createdAt       DateTime         @default(now())
+
+  // Relations
+  treatmentRecord TreatmentRecord?
+  waReminders     WaReminder[]
+
+  @@index([clinicId, therapistId, startAt])
+  @@index([clinicId, startAt])
+  @@map("bookings")
+}
+
+model TreatmentRecord {
+  id             String    @id @default(cuid())
+  bookingId      String    @unique
+  booking        Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  patientId      String
+  patient        Patient   @relation(fields: [patientId], references: [id], onDelete: Cascade)
+  therapistId    String
+  therapist      Therapist @relation(fields: [therapistId], references: [id], onDelete: Cascade)
+  skinCondition  String    // e.g. "Kemerahan berkurang, hidrasi membaik"
+  productsUsed   String    // e.g. "Serum Hyaluronic Acid 2%, Calming Gel"
+  nextVisitDays  Int       @default(30)
+  createdAt      DateTime  @default(now())
+
+  @@index([patientId])
+  @@index([therapistId])
+  @@map("treatment_records")
+}
+
+model WaReminder {
+  id           String         @id @default(cuid())
+  clinicId     String
+  clinic       Clinic         @relation(fields: [clinicId], references: [id], onDelete: Cascade)
+  bookingId    String
+  booking      Booking        @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  reminderType ReminderType
+  scheduledAt  DateTime
+  sentAt       DateTime?
+  status       ReminderStatus @default(QUEUED)
+  createdAt    DateTime       @default(now())
+
+  @@index([clinicId, scheduledAt, status])
+  @@map("wa_reminders")
+}
