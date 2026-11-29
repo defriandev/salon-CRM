@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Calendar, Users, Store } from 'lucide-react';
+import { ArrowRight, Sparkles, Calendar, Store } from 'lucide-react';
 
 export default function HomePage() {
   return (
@@ -29,10 +29,10 @@ export default function HomePage() {
               Lihat Etalase Publik
             </Link>
             <Link
-              href="/dashboard/jadwal"
+              href="/book/glowlab"
               className="btn-shine text-xs font-bold bg-salon-clay hover:bg-salon-clayDark text-white px-5 py-2.5 rounded-full transition-all shadow-glow-teal hover:shadow-glow-teal-lg transform hover:-translate-y-0.5 active:scale-95"
             >
-              Dashboard Admin
+              Booking Sekarang
             </Link>
           </div>
         </div>
@@ -63,8 +63,8 @@ export default function HomePage() {
             Sistem terpadu etalase treatment salon estetika, formulir reservasi mandiri anti-bentrok, serta CRM rekam medis pasien terintegrasi WhatsApp.
           </p>
 
-          {/* 3 Main Action Cards */}
-          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-5xl mx-auto">
+          {/* 2 Main Action Cards */}
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 text-left max-w-3xl mx-auto">
             {/* Card 1: Etalase Showcase */}
             <Link
               href="/glowlab"
@@ -115,33 +115,6 @@ export default function HomePage() {
               </div>
               <div className="mt-6 pt-4 border-t border-salon-border/60 flex items-center gap-1.5 text-xs font-bold text-salon-clay">
                 <span>Buka Formulir Booking</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
-              </div>
-            </Link>
-
-            {/* Card 3: Dashboard Jadwal & CRM */}
-            <Link
-              href="/dashboard/jadwal"
-              className="animate-fade-up delay-400 p-8 rounded-3xl bg-white border border-salon-border hover:border-salon-clay/60 hover:shadow-card-hover hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden active:scale-[0.99]"
-            >
-              <div className="absolute -top-6 -right-6 w-36 h-36 bg-salon-clayLight/50 rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
-
-              <div>
-                <div className="w-12 h-12 rounded-2xl bg-salon-text text-white flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
-                  <Users className="w-6 h-6 text-salon-clayLight" />
-                </div>
-                <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
-                  INTERNAL KLINIK
-                </span>
-                <h3 className="font-extrabold text-xl text-salon-text group-hover:text-salon-clay transition-colors">
-                  Dashboard & Mini-CRM
-                </h3>
-                <p className="text-xs text-salon-muted mt-2.5 leading-relaxed">
-                  Kelola jadwal antrean hari ini, catat rekam medis kulit saat selesai, dan follow-up pasien lapsi &gt;30 hari via WhatsApp.
-                </p>
-              </div>
-              <div className="mt-6 pt-4 border-t border-salon-border/60 flex items-center gap-1.5 text-xs font-bold text-salon-clay">
-                <span>Masuk ke Dashboard</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
               </div>
             </Link>
