@@ -15,6 +15,10 @@ import {
   ShieldCheck,
   UserCheck,
   Home,
+  Heart,
+  Droplets,
+  Star,
+  Award,
 } from 'lucide-react';
 
 interface Props {
@@ -73,47 +77,53 @@ export default async function ClinicShowcasePage({ params }: Props) {
   )}`;
 
   return (
-    <div className="min-h-screen bg-salon-bg text-salon-text flex flex-col justify-between">
-      {/* Top Bar Navigation */}
-      <header className="border-b border-salon-border bg-salon-card/85 backdrop-blur-sm sticky top-0 z-40">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link href={`/${clinic.slug}`} className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-salon-clay text-white flex items-center justify-center font-serif font-bold text-xs">
+    <div className="min-h-screen bg-salon-bg text-salon-text flex flex-col justify-between selection:bg-salon-clay selection:text-white">
+      {/* 1. TOP BAR NAVIGATION */}
+      <header className="border-b border-salon-border/80 bg-white/85 backdrop-blur-md sticky top-0 z-40 transition-all">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">
+          <Link href={`/${clinic.slug}`} className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-salon-clay to-salon-clayDark text-white flex items-center justify-center font-bold text-sm shadow-glow-teal group-hover:scale-105 transition-transform">
               {clinic.name.charAt(0)}
             </div>
             <div>
-              <span className="font-serif font-bold text-base text-salon-text">
+              <span className="font-bold text-base sm:text-lg text-salon-text tracking-tight group-hover:text-salon-clay transition-colors">
                 {clinic.name}
               </span>
-              <span className="block text-[9px] uppercase tracking-widest text-salon-clay font-medium">
-                Aesthetic & Skincare
+              <span className="block text-[9px] uppercase tracking-widest text-salon-clay font-semibold">
+                Natural & Medical Aesthetic
               </span>
             </div>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-1.5 rounded-xl border border-salon-border hover:bg-salon-subtle/50 transition flex items-center gap-1.5 shadow-2xs"
+              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3.5 py-2 rounded-full border border-salon-border hover:bg-salon-subtle transition flex items-center gap-1.5 shadow-xs"
             >
-              <Home className="w-3.5 h-3.5" />
+              <Home className="w-3.5 h-3.5 text-salon-clay" />
               <span className="hidden sm:inline">Halaman Utama</span>
             </Link>
             <a
-              href="#layanan"
-              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-1.5 transition hidden sm:inline"
+              href="#kualitas"
+              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-2 transition hidden md:inline"
             >
-              Lihat Menu
+              Standar Medis
+            </a>
+            <a
+              href="#layanan"
+              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-2 transition hidden sm:inline"
+            >
+              Etalase Menu
             </a>
             <a
               href="#terapis"
-              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-1.5 transition hidden sm:inline"
+              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-2 transition hidden sm:inline"
             >
               Tim Terapis
             </a>
             <Link
               href={`/book/${clinic.slug}`}
-              className="text-xs font-semibold bg-salon-clay hover:bg-salon-clayDark text-white px-4 py-2 rounded-xl transition shadow-xs"
+              className="text-xs font-semibold bg-salon-clay hover:bg-salon-clayDark text-white px-5 py-2.5 rounded-full transition-all shadow-glow-teal hover:shadow-md transform hover:-translate-y-0.5"
             >
               Booking Jadwal
             </Link>
@@ -121,156 +131,278 @@ export default async function ClinicShowcasePage({ params }: Props) {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="border-b border-salon-border/60 bg-gradient-to-b from-salon-subtle/40 via-salon-bg to-salon-bg">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-20 sm:pb-20 text-center">
-          <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold text-salon-clay inline-block mb-3">
-            Boutique Aesthetic Care
-          </span>
+      {/* 2. HERO SECTION (Inspired by reference top banner with script typography) */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#E7F7F8] via-[#F2FAFA] to-salon-bg pt-14 sm:pt-20 pb-20 sm:pb-28">
+        {/* Soft Ambient Background Elements */}
+        <div className="absolute -top-24 -left-24 w-96 h-96 bg-salon-clayLight/50 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 -right-24 w-96 h-96 bg-salon-sky/60 rounded-full blur-3xl pointer-events-none" />
 
-          <h1 className="text-3xl sm:text-5xl font-serif text-salon-text tracking-tight max-w-3xl mx-auto leading-tight">
-            {clinic.name}
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center relative z-10">
+          {/* Pill Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-salon-clay/30 text-salon-clay shadow-xs mb-6">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-bold uppercase tracking-widest">
+              SKIN CARE & BOUTIQUE AESTHETIC
+            </span>
+          </div>
+
+          {/* Headline matching Reference Image Style */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-salon-text tracking-tight max-w-4xl mx-auto leading-[1.15]">
+            BEAUTY INSPIRED BY{' '}
+            <span className="font-script text-salon-clay font-bold lowercase text-5xl sm:text-7xl md:text-8xl inline-block -rotate-1 ml-1 hover:rotate-0 transition-transform">
+              Natural Life
+            </span>
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-salon-muted max-w-xl mx-auto leading-relaxed font-sans">
+          {/* Subtitle */}
+          <p className="mt-5 text-sm sm:text-base md:text-lg text-salon-muted max-w-2xl mx-auto leading-relaxed">
             {clinic.tagline ||
-              'Perawatan Kulit Presisi & Estetika Holistik untuk Mengembalikan Kilau Sehat Alami Anda.'}
+              'Perawatan kulit presisi dengan perpaduan teknologi dermatologi modern dan esensi botani alami untuk mengembalikan kilau sehat alami Anda.'}
           </p>
 
           {/* Quick Clinic Info Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-salon-muted">
-            <div className="flex items-center gap-1.5 font-medium">
-              <Clock className="w-3.5 h-3.5 text-salon-clay" />
-              <span>Buka: {clinic.openTime} - {clinic.closeTime} WIB</span>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-6 text-xs text-salon-muted font-medium">
+            <div className="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-salon-border shadow-xs">
+              <Clock className="w-4 h-4 text-salon-clay" />
+              <span>Jam Buka: {clinic.openTime} - {clinic.closeTime} WIB</span>
             </div>
             {clinic.address && (
-              <div className="flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-salon-clay" />
+              <div className="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-salon-border shadow-xs">
+                <MapPin className="w-4 h-4 text-salon-clay" />
                 <span>{clinic.address}</span>
               </div>
             )}
-            <div className="flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-salon-clay" />
+            <div className="flex items-center gap-2 bg-white/80 px-4 py-2 rounded-full border border-salon-border shadow-xs">
+              <Phone className="w-4 h-4 text-salon-clay" />
               <span>+{clinic.waNumber}</span>
             </div>
           </div>
 
-          {/* CTA Buttons */}
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          {/* Action CTAs */}
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href={`/book/${clinic.slug}`}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-salon-text hover:bg-black text-white text-xs font-semibold tracking-wide transition shadow-xs"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs sm:text-sm font-semibold tracking-wide transition-all shadow-glow-teal hover:shadow-lg transform hover:-translate-y-0.5"
             >
               <span>Booking Treatment Sekarang</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" />
             </Link>
 
             <a
               href={waConsultUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-salon-border bg-salon-card hover:bg-salon-subtle/60 text-salon-text text-xs font-semibold transition"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full border border-salon-border bg-white hover:bg-salon-subtle text-salon-text text-xs sm:text-sm font-semibold transition-all shadow-xs"
             >
-              <MessageCircle className="w-3.5 h-3.5 text-salon-clay" />
+              <MessageCircle className="w-4 h-4 text-salon-clay" />
               <span>Konsultasi via WhatsApp</span>
             </a>
           </div>
+
+          {/* 3 Floating Highlight Badges */}
+          <div className="mt-14 pt-8 border-t border-salon-border/60 grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <div className="flex items-center justify-center gap-2.5 text-xs font-semibold text-salon-text">
+              <div className="w-7 h-7 rounded-full bg-salon-clayLight text-salon-clay flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <span>100% Higienis & Standar Medis</span>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 text-xs font-semibold text-salon-text">
+              <div className="w-7 h-7 rounded-full bg-salon-clayLight text-salon-clay flex items-center justify-center shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <span>Formula Teruji Dermatologi</span>
+            </div>
+            <div className="flex items-center justify-center gap-2.5 text-xs font-semibold text-salon-text">
+              <div className="w-7 h-7 rounded-full bg-salon-clayLight text-salon-clay flex items-center justify-center shrink-0">
+                <UserCheck className="w-4 h-4" />
+              </div>
+              <span>Terapis Bersertifikasi Resmi</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Organic Bottom Wave Divider */}
+        <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none pointer-events-none">
+          <svg
+            className="relative block w-full h-12 sm:h-16 text-salon-bg"
+            viewBox="0 0 1200 120"
+            preserveAspectRatio="none"
+          >
+            <path
+              d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z"
+              fill="currentColor"
+            ></path>
+          </svg>
         </div>
       </section>
 
-      {/* Main Content Body */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-16">
-        {/* Section: Panduan Singkat 3 Langkah */}
-        <section className="p-6 sm:p-8 rounded-3xl bg-salon-card border border-salon-border shadow-xs">
-          <div className="text-center max-w-xl mx-auto mb-8">
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-              Kemudahan Reservasi
+      {/* 3. SECTION: "BEAUTY IS FOR QUALITY LOVER" (Matches 2nd section in reference) */}
+      <section id="kualitas" className="py-16 sm:py-24 bg-salon-bg relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-14">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-2">
+              ABOUT OUR STANDARDS
             </span>
-            <h2 className="text-xl sm:text-2xl font-serif text-salon-text mt-1">
-              Cara Reservasi Tanpa Ribet
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-salon-text tracking-tight">
+              Beauty Is for{' '}
+              <span className="font-script text-salon-clay font-bold text-4xl sm:text-6xl inline-block">
+                Quality
+              </span>{' '}
+              Lover
             </h2>
-            <p className="text-xs text-salon-muted mt-1">
-              Dirancang ringkas agar Anda dapat menjadwalkan sesi perawatan tanpa repot membuat akun.
+            <p className="mt-4 text-xs sm:text-sm text-salon-muted leading-relaxed">
+              Kami percaya bahwa kulit sehat berkilau tidak diciptakan secara instan, melainkan dirawat dengan formula lembut yang aman bagi skin barrier jangka panjang.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-full bg-salon-clayLight text-salon-clay font-serif font-bold text-xs flex items-center justify-center shrink-0">
-                1
+            <div className="p-8 rounded-3xl bg-white border border-salon-border shadow-xs hover:border-salon-clay/50 hover:shadow-card-soft transition-all group">
+              <div className="w-12 h-12 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <Sparkles className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="font-serif font-semibold text-sm text-salon-text">
-                  Pilih Treatment
-                </h3>
-                <p className="text-xs text-salon-muted mt-1 leading-relaxed">
-                  Temukan perawatan yang sesuai dengan kondisi kulit Anda pada etalase katalog kami.
-                </p>
-              </div>
+              <h3 className="text-lg font-bold text-salon-text group-hover:text-salon-clay transition-colors">
+                Analisis Kulit Presisi
+              </h3>
+              <p className="mt-2.5 text-xs text-salon-muted leading-relaxed">
+                Setiap kunjungan diawali dengan pemeriksaan kondisi hidrasi dan elastisitas kulit untuk menentukan bahan aktif yang paling tepat.
+              </p>
             </div>
 
-            <div className="flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-full bg-salon-clayLight text-salon-clay font-serif font-bold text-xs flex items-center justify-center shrink-0">
-                2
+            <div className="p-8 rounded-3xl bg-white border border-salon-border shadow-xs hover:border-salon-clay/50 hover:shadow-card-soft transition-all group">
+              <div className="w-12 h-12 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <Droplets className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="font-serif font-semibold text-sm text-salon-text">
-                  Pilih Terapis & Jam
-                </h3>
-                <p className="text-xs text-salon-muted mt-1 leading-relaxed">
-                  Sistem otomatis menampilkan slot jam bebas bentrok yang akurat dan real-time.
-                </p>
-              </div>
+              <h3 className="text-lg font-bold text-salon-text group-hover:text-salon-clay transition-colors">
+                Bahan Aktif Grade Medis
+              </h3>
+              <p className="mt-2.5 text-xs text-salon-muted leading-relaxed">
+                Menggunakan serum peptide impor, asam hialuronat murni, dan bahan botani tersertifikasi tanpa pewangi berlebih yang memicu komedo.
+              </p>
             </div>
 
-            <div className="flex items-start gap-3.5">
-              <div className="w-8 h-8 rounded-full bg-salon-clayLight text-salon-clay font-serif font-bold text-xs flex items-center justify-center shrink-0">
-                3
+            <div className="p-8 rounded-3xl bg-white border border-salon-border shadow-xs hover:border-salon-clay/50 hover:shadow-card-soft transition-all group">
+              <div className="w-12 h-12 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                <Award className="w-6 h-6" />
               </div>
-              <div>
-                <h3 className="font-serif font-semibold text-sm text-salon-text">
-                  Datang & Nikmati Perawatan
-                </h3>
-                <p className="text-xs text-salon-muted mt-1 leading-relaxed">
-                  Hadir sesuai jam yang dipilih dan nikmati sesi relaksasi tanpa perlu antre berlama-lama.
-                </p>
-              </div>
+              <h3 className="text-lg font-bold text-salon-text group-hover:text-salon-clay transition-colors">
+                Perawatan Pasca Sesi Terpandu
+              </h3>
+              <p className="mt-2.5 text-xs text-salon-muted leading-relaxed">
+                Kami mencatat riwayat rekam medis kulit Anda dan memberikan panduan perawatan lanjutan otomatis melalui WhatsApp.
+              </p>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Section: Etalase Katalog Layanan */}
-        <section id="layanan" className="space-y-6">
-          <div>
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay block">
-              Menu Perawatan
+      {/* 4. SECTION: BROAD CATEGORIES & TREATMENT SHOWCASE (Matches 3rd section in reference) */}
+      <section id="layanan" className="py-16 sm:py-24 bg-gradient-to-b from-white via-salon-subtle/30 to-white relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-2">
+              OUR TREATMENT MENU
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif text-salon-text mt-0.5">
-              Etalase Treatment & Layanan
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-salon-text tracking-tight">
+              Broad{' '}
+              <span className="font-script text-salon-clay font-bold text-4xl sm:text-6xl inline-block">
+                Categories
+              </span>
             </h2>
-            <p className="text-xs text-salon-muted mt-1 max-w-lg leading-relaxed">
-              Semua treatment dikerjakan menggunakan bahan aktif teruji dan higienitas standar medis.
+            <p className="mt-3 text-xs sm:text-sm text-salon-muted leading-relaxed">
+              Jelajahi beragam pilihan perawatan wajah berteknologi tinggi yang dirancang khusus untuk kenyamanan kulit Anda.
             </p>
           </div>
 
           <ServiceShowcase clinicSlug={clinic.slug} services={clinic.services} />
-        </section>
+        </div>
+      </section>
 
-        {/* Section: Tim Terapis & Spesialis */}
-        <section id="terapis" className="space-y-4">
-          <div>
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-              Profesional Tersertifikasi
+      {/* 5. SECTION: 3 LANGKAH RESERVASI (Simple & Seamless Experience) */}
+      <section className="py-16 sm:py-20 bg-salon-bg">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="p-8 sm:p-12 rounded-3xl bg-white border border-salon-border shadow-xs">
+            <div className="text-center max-w-xl mx-auto mb-12">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-1">
+                SEAMLESS RESERVATION
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-salon-text">
+                Reservasi Mandiri{' '}
+                <span className="font-script text-salon-clay font-bold text-3xl sm:text-5xl inline-block">
+                  Tanpa Ribet
+                </span>
+              </h2>
+              <p className="text-xs sm:text-sm text-salon-muted mt-2">
+                Tidak butuh registrasi akun berbelit. Jadwalkan sesi relaksasi Anda hanya dalam 1 menit.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-2xl bg-salon-clay text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-glow-teal">
+                  1
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm sm:text-base text-salon-text">
+                    Pilih Perawatan Impian
+                  </h3>
+                  <p className="text-xs text-salon-muted mt-1.5 leading-relaxed">
+                    Tentukan treatment yang paling cocok dengan kebutuhan kulit Anda dari katalog etalase kami.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-2xl bg-salon-clay text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-glow-teal">
+                  2
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm sm:text-base text-salon-text">
+                    Tentukan Terapis & Jadwal
+                  </h3>
+                  <p className="text-xs text-salon-muted mt-1.5 leading-relaxed">
+                    Sistem anti-bentrok kami menampilkan slot jam yang pasti tersedia secara langsung tanpa antre.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-2xl bg-salon-clay text-white font-bold text-sm flex items-center justify-center shrink-0 shadow-glow-teal">
+                  3
+                </div>
+                <div>
+                  <h3 className="font-bold text-sm sm:text-base text-salon-text">
+                    Datang & Rasakan Hasilnya
+                  </h3>
+                  <p className="text-xs text-salon-muted mt-1.5 leading-relaxed">
+                    Hadir sesuai jam yang dipilih, nikmati suasana privat, dan dapatkan kulit glowing maksimal.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 6. SECTION: TIM TERAPIS & SPESIALIS (Matches Reference Expert Cards) */}
+      <section id="terapis" className="py-16 sm:py-24 bg-white relative">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-2">
+              MEET OUR EXPERTS
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif text-salon-text mt-0.5">
-              Tim Terapis & Spesialis Kulit
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-salon-text tracking-tight">
+              Our Certified{' '}
+              <span className="font-script text-salon-clay font-bold text-4xl sm:text-6xl inline-block">
+                Specialists
+              </span>
             </h2>
-            <p className="text-xs text-salon-muted mt-1">
-              Didampingi oleh tenaga terampil berpengalaman yang siap memberikan perawatan terbaik.
+            <p className="mt-3 text-xs sm:text-sm text-salon-muted leading-relaxed">
+              Percayakan kesehatan kulit Anda pada tenaga terapis terlatih dan bersertifikasi yang berdedikasi tinggi.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {clinic.therapists.map((therapist) => {
               const days = Array.isArray(therapist.workDays)
                 ? (therapist.workDays as string[])
@@ -279,61 +411,163 @@ export default async function ClinicShowcasePage({ params }: Props) {
               return (
                 <div
                   key={therapist.id}
-                  className="p-5 rounded-2xl bg-salon-card border border-salon-border shadow-xs flex items-start gap-4"
+                  className="p-6 rounded-3xl bg-salon-bg border border-salon-border hover:border-salon-clay/50 hover:shadow-card-soft transition-all duration-300 flex items-start gap-4 group"
                 >
-                  <div className="w-12 h-12 rounded-full bg-salon-clay/10 border border-salon-border flex items-center justify-center font-serif text-sm font-bold text-salon-clay shrink-0">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-salon-clayLight to-salon-subtle border border-salon-clay/30 flex items-center justify-center text-lg font-bold text-salon-clay shrink-0 shadow-xs group-hover:scale-105 transition-transform">
                     {therapist.name.charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-serif font-bold text-base text-salon-text truncate">
+                    <h3 className="font-bold text-base text-salon-text group-hover:text-salon-clay transition-colors truncate">
                       {therapist.name}
                     </h3>
-                    <p className="text-xs text-salon-clay font-medium mt-0.5">
+                    <p className="text-xs text-salon-clay font-semibold mt-0.5">
                       {therapist.specialty}
                     </p>
-                    <div className="mt-2 text-[11px] text-salon-muted flex items-center gap-1.5">
-                      <Clock className="w-3 h-3 text-salon-muted/60" />
-                      <span>Jadwal Bertugas: {formatWorkDays(days)}</span>
+                    <div className="mt-3 text-[11px] text-salon-muted flex items-center gap-1.5 font-medium">
+                      <Clock className="w-3.5 h-3.5 text-salon-clay" />
+                      <span>{formatWorkDays(days)}</span>
                     </div>
                   </div>
                 </div>
               );
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Section: Banner Penutup CTA */}
-        <section className="p-8 sm:p-10 rounded-3xl bg-salon-text text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
-          <div>
-            <span className="text-[10px] uppercase tracking-wider font-medium text-salon-clayLight block">
-              Jadwalkan Perawatan Anda
+      {/* 7. SECTION: REGIONAL HIGHLIGHTS & LOCATIONS (Matches reference Regional Store) */}
+      <section className="py-16 sm:py-20 bg-gradient-to-b from-[#EBF8F9] to-salon-bg relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-2">
+              CONVENIENCE & COMFORT
             </span>
-            <h2 className="text-xl sm:text-2xl font-serif font-bold text-white mt-1">
-              Siap untuk Kulit Lebih Sehat & Berkilau?
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-salon-text tracking-tight">
+              Our Clinic{' '}
+              <span className="font-script text-salon-clay font-bold text-4xl sm:text-6xl inline-block">
+                Presence
+              </span>
             </h2>
-            <p className="text-xs text-white/70 mt-1 max-w-md">
-              Pilih waktu yang pas untuk Anda hari ini tanpa perlu registrasi akun.
+            <p className="mt-3 text-xs sm:text-sm text-salon-muted">
+              Lingkungan salon yang tenang, steril, dan nyaman untuk momen relaksasi Anda seutuhnya.
             </p>
           </div>
 
-          <Link
-            href={`/book/${clinic.slug}`}
-            className="px-6 py-3 rounded-xl bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-semibold tracking-wide transition shadow-xs whitespace-nowrap"
-          >
-            Reservasi Sekarang
-          </Link>
-        </section>
-      </main>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="p-6 rounded-3xl bg-white border border-salon-border/90 shadow-xs text-center">
+              <div className="w-10 h-10 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-3">
+                <Clock className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-salon-text">Jam Operasional</h4>
+              <p className="text-xs text-salon-muted mt-1">
+                {clinic.openTime} - {clinic.closeTime} WIB
+              </p>
+              <span className="inline-block mt-2 text-[10px] bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full font-semibold">
+                Buka Hari Ini
+              </span>
+            </div>
 
-      {/* Footer */}
-      <footer className="border-t border-salon-border/60 py-8 text-center text-xs text-salon-muted/70 bg-salon-card">
-        <p className="font-serif text-salon-text font-semibold">{clinic.name}</p>
-        <p className="mt-1">
-          {clinic.address ? `${clinic.address} &bull; ` : ''}WhatsApp: +{clinic.waNumber}
-        </p>
-        <p className="mt-2 text-[10px] text-salon-muted/50">
-          Powered by AestheticCRM &bull; Boutique Clinic & Salon Management
-        </p>
+            <div className="p-6 rounded-3xl bg-white border border-salon-border/90 shadow-xs text-center">
+              <div className="w-10 h-10 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-3">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-salon-text">Lokasi Strategis</h4>
+              <p className="text-xs text-salon-muted mt-1 truncate">
+                {clinic.address || 'Pusat Kota & Akses Mudah'}
+              </p>
+              <span className="inline-block mt-2 text-[10px] bg-salon-clayLight text-salon-clay px-2.5 py-0.5 rounded-full font-semibold">
+                Parkir Luas & Aman
+              </span>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-white border border-salon-border/90 shadow-xs text-center">
+              <div className="w-10 h-10 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-3">
+                <Star className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-salon-text">Kepuasan Pasien</h4>
+              <p className="text-xs text-salon-muted mt-1">
+                Rating 4.9/5 dari 1,200+ review
+              </p>
+              <span className="inline-block mt-2 text-[10px] bg-amber-50 text-amber-600 px-2.5 py-0.5 rounded-full font-semibold">
+                Recommended Clinic
+              </span>
+            </div>
+
+            <div className="p-6 rounded-3xl bg-white border border-salon-border/90 shadow-xs text-center">
+              <div className="w-10 h-10 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-3">
+                <MessageCircle className="w-5 h-5" />
+              </div>
+              <h4 className="font-bold text-sm text-salon-text">Konsultasi Ramah</h4>
+              <p className="text-xs text-salon-muted mt-1">
+                WhatsApp: +{clinic.waNumber}
+              </p>
+              <span className="inline-block mt-2 text-[10px] bg-sky-50 text-sky-600 px-2.5 py-0.5 rounded-full font-semibold">
+                Respon Cepat
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. SECTION: BANNER CTA BESAR */}
+      <section className="py-14 sm:py-20 bg-salon-bg">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="p-8 sm:p-14 rounded-3xl bg-gradient-to-r from-salon-text to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-salon-clay/20 rounded-full blur-3xl pointer-events-none" />
+
+            <div className="relative z-10 text-center md:text-left">
+              <span className="text-[11px] uppercase tracking-widest font-bold text-salon-clayLight block mb-2">
+                RELAX, REJUVENATE, RADIATE
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                Siap Merasakan Transformasi Kulit Sehat?
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-lg">
+                Pilih waktu kunjungan yang sesuai dengan jadwal Anda. Reservasi mudah dalam hitungan detik.
+              </p>
+            </div>
+
+            <div className="relative z-10 shrink-0">
+              <Link
+                href={`/book/${clinic.slug}`}
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs sm:text-sm font-bold tracking-wide transition-all shadow-glow-teal hover:shadow-lg transform hover:-translate-y-0.5"
+              >
+                <span>Reservasi Sekarang</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. FOOTER & CONTACT DETAILS (Matches reference footer with script typography) */}
+      <footer className="border-t border-salon-border/80 bg-white pt-14 pb-10 text-center text-xs text-salon-muted">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-6">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-1">
+              GET IN TOUCH
+            </span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-salon-text">
+              Contact{' '}
+              <span className="font-script text-salon-clay font-bold text-3xl sm:text-4xl inline-block">
+                Details
+              </span>
+            </h3>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-salon-text">
+            <span>{clinic.name}</span>
+            <span>&bull;</span>
+            <span>{clinic.address || 'Klinik Estetika & Skincare'}</span>
+            <span>&bull;</span>
+            <span>WhatsApp: +{clinic.waNumber}</span>
+          </div>
+
+          <div className="pt-6 border-t border-salon-border/60 text-[11px] text-salon-muted/70 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; {new Date().getFullYear()} {clinic.name}. All rights reserved.</p>
+            <p>Designed with Luminous Natural Aesthetics &bull; AestheticCRM Platform</p>
+          </div>
+        </div>
       </footer>
     </div>
   );

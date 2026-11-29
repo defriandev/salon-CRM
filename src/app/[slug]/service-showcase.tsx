@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { formatRupiah } from '@/lib/utils';
-import { Clock, ArrowRight, Sparkles } from 'lucide-react';
+import { Clock, ArrowRight, Sparkles, Droplets, Zap, ShieldCheck } from 'lucide-react';
 
 interface ServiceItem {
   id: string;
@@ -29,88 +29,111 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
       ? services
       : services.filter((s) => s.category === selectedCategory);
 
+  const getCategoryIcon = (category: string) => {
+    const cat = category.toLowerCase();
+    if (cat.includes('facial')) return <Droplets className="w-3.5 h-3.5" />;
+    if (cat.includes('laser')) return <Zap className="w-3.5 h-3.5" />;
+    if (cat.includes('peel')) return <ShieldCheck className="w-3.5 h-3.5" />;
+    return <Sparkles className="w-3.5 h-3.5" />;
+  };
+
   return (
-    <div className="space-y-6">
-      {/* Category Filter Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-salon-border">
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
+    <div className="space-y-8">
+      {/* Category Filter Pills (Matches Reference Pill Layout) */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
           <button
             type="button"
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
               selectedCategory === 'ALL'
-                ? 'bg-salon-text text-white shadow-2xs'
-                : 'bg-salon-card border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/50'
+                ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                : 'bg-white/90 border border-salon-border text-salon-muted hover:text-salon-text hover:border-salon-clay/40 hover:bg-salon-subtle/50'
             }`}
           >
-            Semua ({services.length})
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Semua Treatment ({services.length})</span>
           </button>
+
           {categories.map((cat) => {
             const count = services.filter((s) => s.category === cat).length;
+            const isSelected = selectedCategory === cat;
             return (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
-                  selectedCategory === cat
-                    ? 'bg-salon-text text-white shadow-2xs'
-                    : 'bg-salon-card border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/50'
+                className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
+                  isSelected
+                    ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                    : 'bg-white/90 border border-salon-border text-salon-muted hover:text-salon-text hover:border-salon-clay/40 hover:bg-salon-subtle/50'
                 }`}
               >
-                {cat} ({count})
+                {getCategoryIcon(cat)}
+                <span>{cat}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-salon-subtle text-salon-muted'}`}>
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <div className="text-xs text-salon-muted flex items-center gap-1.5 self-start sm:self-center shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-salon-clay"></span>
-          <span>{filteredServices.length} treatment tersedia</span>
+        <div className="text-xs text-salon-muted flex items-center gap-2 self-start sm:self-center shrink-0 font-medium">
+          <span className="w-2 h-2 rounded-full bg-salon-clay animate-pulse"></span>
+          <span>{filteredServices.length} treatment pilihan tersedia</span>
         </div>
       </div>
 
-      {/* Services Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {/* Services Grid (Clean rounded cards with radiant teal highlights) */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {filteredServices.map((service) => (
           <div
             key={service.id}
-            className="p-5 rounded-2xl bg-salon-card border border-salon-border hover:border-salon-clay/50 transition flex flex-col justify-between shadow-xs group"
+            className="p-6 sm:p-7 rounded-3xl bg-white border border-salon-border/90 hover:border-salon-clay/60 hover:shadow-card-soft transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
           >
+            {/* Ambient Top Glow on Hover */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-salon-clayLight/60 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+
             <div>
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay bg-salon-clayLight/60 px-2 py-0.5 rounded-md">
+              {/* Badge & Duration */}
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <span className="text-[11px] font-semibold tracking-wide text-salon-clay bg-salon-clayLight/70 px-3 py-1 rounded-full border border-salon-clay/20 flex items-center gap-1">
+                  {getCategoryIcon(service.category)}
                   {service.category}
                 </span>
-                <span className="flex items-center gap-1 text-[11px] text-salon-muted font-medium">
-                  <Clock className="w-3.5 h-3.5 text-salon-muted/70" />
+                <span className="flex items-center gap-1.5 text-xs text-salon-muted font-medium bg-salon-subtle/70 px-3 py-1 rounded-full border border-salon-border/50">
+                  <Clock className="w-3.5 h-3.5 text-salon-clay" />
                   {service.durationMinutes} menit
                 </span>
               </div>
 
-              <h3 className="font-serif font-bold text-base sm:text-lg text-salon-text group-hover:text-salon-clay transition-colors">
+              {/* Title */}
+              <h3 className="text-lg sm:text-xl font-bold text-salon-text group-hover:text-salon-clay transition-colors leading-snug">
                 {service.name}
               </h3>
 
-              <p className="text-xs text-salon-muted mt-2 leading-relaxed">
+              {/* Description */}
+              <p className="text-xs sm:text-sm text-salon-muted mt-2.5 leading-relaxed font-sans">
                 {service.description ||
-                  'Perawatan eksklusif terstandarisasi untuk mengembalikan kilau alami dan kesehatan kulit Anda.'}
+                  'Perawatan teruji klinis untuk merevitalisasi tekstur kulit dan memberikan hasil glowing alami tahan lama.'}
               </p>
             </div>
 
-            <div className="mt-5 pt-3.5 border-t border-salon-border/60 flex items-center justify-between gap-3">
+            {/* Price & Action Button */}
+            <div className="mt-6 pt-4 border-t border-salon-border/70 flex items-center justify-between gap-3">
               <div>
-                <span className="text-[10px] text-salon-muted uppercase tracking-wider block">
-                  Biaya Sesi
+                <span className="text-[10px] uppercase tracking-wider text-salon-muted font-medium block">
+                  Investasi Perawatan
                 </span>
-                <span className="text-base font-serif font-bold text-salon-text">
+                <span className="text-lg sm:text-xl font-bold text-salon-text">
                   {formatRupiah(service.price)}
                 </span>
               </div>
 
               <Link
                 href={`/book/${clinicSlug}?serviceId=${service.id}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-semibold tracking-wide transition shadow-xs"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-semibold tracking-wide transition-all shadow-glow-teal hover:shadow-md transform hover:-translate-y-0.5"
               >
                 <span>Pilih Treatment</span>
                 <ArrowRight className="w-3.5 h-3.5" />

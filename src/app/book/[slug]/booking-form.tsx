@@ -12,7 +12,10 @@ import {
   MessageCircle,
   AlertCircle,
   ArrowRight,
-  Info
+  Info,
+  Sparkles,
+  ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react';
 
 interface ServiceItem {
@@ -193,35 +196,41 @@ export default function BookingForm({
     }
   };
 
-  // SUCCESS / CONFIRMATION SCREEN (Minimalist Salon Receipt)
+  // SUCCESS / CONFIRMATION SCREEN (Fresh Luminous Receipt)
   if (bookingResult) {
     const waDirectUrl = `https://wa.me/${normalizeWaPhone(clinicWaNumber)}?text=${encodeURIComponent(
       `Halo ${clinicName}, saya sudah melakukan booking untuk "${selectedService?.name}" pada tanggal ${selectedDate} jam ${selectedTimeSlot} WIB atas nama ${patientName}. Mohon konfirmasinya ya kak. Terima kasih.`
     )}`;
 
     return (
-      <div className="bg-salon-card rounded-2xl p-6 sm:p-10 border border-salon-border shadow-xs max-w-lg mx-auto text-center">
-        <div className="w-12 h-12 rounded-full bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-4">
-          <Check className="w-6 h-6 stroke-[2.5]" />
+      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-salon-border shadow-card-soft max-w-lg mx-auto text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-300">
+        <div className="w-16 h-16 rounded-3xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-4 shadow-glow-teal">
+          <Check className="w-8 h-8 stroke-[2.5]" />
         </div>
 
-        <span className="text-[11px] uppercase tracking-wider font-semibold text-salon-clay">
-          Reservasi Terkirim
+        <span className="text-[11px] uppercase tracking-widest font-bold text-salon-clay">
+          RESERVASI BERHASIL
         </span>
-        <h2 className="text-2xl font-serif text-salon-text mt-1">Terima Kasih, {patientName}</h2>
-        <p className="text-xs text-salon-muted mt-2 max-w-sm mx-auto">
-          Reservasi Anda telah kami terima dan saat ini berstatus <span className="font-semibold text-salon-text">PENDING</span> menunggu konfirmasi klinik.
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-salon-text mt-1">
+          Terima Kasih, {patientName}
+        </h2>
+        <p className="text-xs sm:text-sm text-salon-muted mt-2 max-w-sm mx-auto leading-relaxed">
+          Reservasi Anda telah kami terima dan saat ini berstatus{' '}
+          <span className="font-bold text-salon-clay bg-salon-clayLight/60 px-2 py-0.5 rounded-full">
+            PENDING
+          </span>{' '}
+          menunggu konfirmasi jadwal klinik.
         </p>
 
         {/* Minimalist Summary Receipt */}
-        <div className="mt-6 p-5 rounded-xl bg-salon-subtle/50 border border-salon-border/70 text-left text-xs space-y-2.5">
+        <div className="mt-6 p-5 rounded-2xl bg-salon-subtle/50 border border-salon-border text-left text-xs space-y-3">
           <div className="flex justify-between py-1 border-b border-salon-border/60">
             <span className="text-salon-muted">Perawatan</span>
-            <span className="font-semibold text-salon-text">{bookingResult.service?.name}</span>
+            <span className="font-bold text-salon-text">{bookingResult.service?.name}</span>
           </div>
           <div className="flex justify-between py-1 border-b border-salon-border/60">
             <span className="text-salon-muted">Terapis</span>
-            <span className="font-medium text-salon-text">{bookingResult.therapist?.name}</span>
+            <span className="font-semibold text-salon-text">{bookingResult.therapist?.name}</span>
           </div>
           <div className="flex justify-between py-1 border-b border-salon-border/60">
             <span className="text-salon-muted">Jadwal</span>
@@ -231,30 +240,32 @@ export default function BookingForm({
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',
-              })} &bull; {selectedTimeSlot} WIB
+              })}{' '}
+              &bull; {selectedTimeSlot} WIB
             </span>
           </div>
           <div className="flex justify-between items-center pt-1.5">
             <span className="text-salon-muted">Estimasi Biaya</span>
-            <span className="text-sm font-semibold text-salon-clay">
+            <span className="text-base font-bold text-salon-clay">
               {formatRupiah(bookingResult.totalPrice)}
             </span>
           </div>
         </div>
 
-        <p className="mt-4 text-[11px] text-salon-muted">
-          Pemberitahuan telah dijadwalkan ke WhatsApp <span className="underline">{bookingResult.patient?.waPhone}</span>.
+        <p className="mt-4 text-[11px] text-salon-muted flex items-center justify-center gap-1.5">
+          <MessageCircle className="w-3.5 h-3.5 text-salon-clay" />
+          <span>Notifikasi terkirim ke WhatsApp <b>{bookingResult.patient?.waPhone}</b></span>
         </p>
 
-        <div className="mt-6 flex flex-col sm:flex-row gap-2.5">
+        <div className="mt-6 flex flex-col sm:flex-row gap-3">
           <a
             href={waDirectUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-salon-text hover:bg-black text-white text-xs font-semibold transition"
+            className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-5 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-bold transition-all shadow-glow-teal"
           >
             <MessageCircle className="w-4 h-4" />
-            Konfirmasi Cepat via WhatsApp
+            <span>Konfirmasi Cepat WhatsApp</span>
           </a>
 
           <button
@@ -265,7 +276,7 @@ export default function BookingForm({
               setPatientPhone('');
               setNotes('');
             }}
-            className="py-3 px-4 rounded-xl border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/50 text-xs font-semibold transition"
+            className="py-3 px-5 rounded-full border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle text-xs font-semibold transition"
           >
             Selesai
           </button>
@@ -277,44 +288,44 @@ export default function BookingForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* 1. PILIH LAYANAN */}
-      <section className="bg-salon-card rounded-2xl p-5 sm:p-7 border border-salon-border shadow-xs">
-        <div className="flex items-center justify-between mb-4">
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+        <div className="flex items-center justify-between mb-5">
           <div>
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-              Langkah 1
+            <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+              LANGKAH 1 DARI 4
             </span>
-            <h2 className="text-base sm:text-lg font-serif text-salon-text">
+            <h2 className="text-lg sm:text-xl font-bold text-salon-text">
               Pilih Layanan Perawatan
             </h2>
           </div>
 
-          <span className="text-xs text-salon-muted hidden sm:inline">
+          <span className="text-xs text-salon-muted hidden sm:inline font-medium">
             {filteredServices.length} pilihan treatment
           </span>
         </div>
 
         {/* Minimal Category Tabs */}
-        <div className="flex gap-1.5 overflow-x-auto pb-2 mb-4 scrollbar-none">
+        <div className="flex gap-2 overflow-x-auto pb-2 mb-5 scrollbar-none">
           <button
             type="button"
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition ${
+            className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
               selectedCategory === 'ALL'
-                ? 'bg-salon-text text-white'
-                : 'bg-salon-subtle/80 text-salon-muted hover:text-salon-text'
+                ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                : 'bg-salon-subtle/70 text-salon-muted hover:text-salon-text border border-salon-border/60'
             }`}
           >
-            Semua
+            Semua ({services.length})
           </button>
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition ${
+              className={`px-4 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all shadow-xs ${
                 selectedCategory === cat
-                  ? 'bg-salon-text text-white'
-                  : 'bg-salon-subtle/80 text-salon-muted hover:text-salon-text'
+                  ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                  : 'bg-salon-subtle/70 text-salon-muted hover:text-salon-text border border-salon-border/60'
               }`}
             >
               {cat}
@@ -323,39 +334,42 @@ export default function BookingForm({
         </div>
 
         {/* Service Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {filteredServices.map((service) => {
             const isSelected = selectedServiceId === service.id;
             return (
               <div
                 key={service.id}
                 onClick={() => setSelectedServiceId(service.id)}
-                className={`cursor-pointer p-4 rounded-xl border transition flex flex-col justify-between ${
+                className={`cursor-pointer p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
                   isSelected
-                    ? 'border-salon-clay bg-salon-clayLight/40 ring-1 ring-salon-clay/30'
-                    : 'border-salon-border hover:border-salon-sand bg-salon-card'
+                    ? 'border-salon-clay bg-salon-clayLight/40 ring-2 ring-salon-clay/30 shadow-xs'
+                    : 'border-salon-border hover:border-salon-clay/40 bg-white'
                 }`}
               >
                 <div>
-                  <span className="text-[10px] uppercase tracking-wider font-medium text-salon-clay">
-                    {service.category}
-                  </span>
-                  <h3 className="font-serif text-sm font-semibold text-salon-text mt-1 leading-snug">
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <span className="text-[10px] uppercase tracking-wider font-bold text-salon-clay bg-salon-clayLight px-2.5 py-0.5 rounded-full">
+                      {service.category}
+                    </span>
+                    <span className="flex items-center gap-1 text-xs text-salon-muted font-medium">
+                      <Clock className="w-3.5 h-3.5 text-salon-clay" />
+                      {service.durationMinutes} menit
+                    </span>
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-salon-text mt-1 leading-snug">
                     {service.name}
                   </h3>
                   {service.description && (
-                    <p className="text-[11px] text-salon-muted mt-1 leading-relaxed line-clamp-2">
+                    <p className="text-xs text-salon-muted mt-1.5 leading-relaxed line-clamp-2">
                       {service.description}
                     </p>
                   )}
                 </div>
 
-                <div className="mt-4 pt-2.5 border-t border-salon-border/60 flex items-center justify-between text-xs">
-                  <span className="flex items-center gap-1 text-salon-muted">
-                    <Clock className="w-3.5 h-3.5 text-salon-muted/70" />
-                    {service.durationMinutes} menit
-                  </span>
-                  <span className="font-semibold text-salon-clay">
+                <div className="mt-4 pt-3 border-t border-salon-border/60 flex items-center justify-between text-xs">
+                  <span className="text-salon-muted text-[11px]">Biaya Sesi</span>
+                  <span className="font-bold text-sm text-salon-clay">
                     {formatRupiah(service.price)}
                   </span>
                 </div>
@@ -366,62 +380,69 @@ export default function BookingForm({
       </section>
 
       {/* 2. PILIH TERAPIS & TANGGAL */}
-      <section className="bg-salon-card rounded-2xl p-5 sm:p-7 border border-salon-border shadow-xs">
-        <div className="mb-4">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-            Langkah 2
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+        <div className="mb-5">
+          <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+            LANGKAH 2 DARI 4
           </span>
-          <h2 className="text-base sm:text-lg font-serif text-salon-text">
-            Pilih Terapis & Jadwal
+          <h2 className="text-lg sm:text-xl font-bold text-salon-text">
+            Pilih Terapis & Jadwal Kunjungan
           </h2>
         </div>
 
         {/* Therapist Selection */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-          {therapists.map((therapist) => {
-            const isSelected = selectedTherapistId === therapist.id;
-            return (
-              <div
-                key={therapist.id}
-                onClick={() => setSelectedTherapistId(therapist.id)}
-                className={`cursor-pointer p-3.5 rounded-xl border transition flex items-center gap-3 ${
-                  isSelected
-                    ? 'border-salon-clay bg-salon-clayLight/40 ring-1 ring-salon-clay/30'
-                    : 'border-salon-border hover:border-salon-sand bg-salon-card'
-                }`}
-              >
-                <div className="w-9 h-9 rounded-full bg-salon-subtle border border-salon-border flex items-center justify-center font-serif text-xs font-semibold text-salon-clay shrink-0">
-                  {therapist.name.charAt(0)}
+        <div className="mb-6">
+          <label className="block text-xs font-bold text-salon-text mb-2.5">
+            Pilih Tenaga Spesialis
+          </label>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {therapists.map((therapist) => {
+              const isSelected = selectedTherapistId === therapist.id;
+              return (
+                <div
+                  key={therapist.id}
+                  onClick={() => setSelectedTherapistId(therapist.id)}
+                  className={`cursor-pointer p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 ${
+                    isSelected
+                      ? 'border-salon-clay bg-salon-clayLight/40 ring-2 ring-salon-clay/30 shadow-xs'
+                      : 'border-salon-border hover:border-salon-clay/40 bg-white'
+                  }`}
+                >
+                  <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-salon-clayLight to-salon-subtle border border-salon-clay/30 flex items-center justify-center font-bold text-xs text-salon-clay shrink-0">
+                    {therapist.name.charAt(0)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h4 className="text-xs sm:text-sm font-bold text-salon-text truncate">
+                      {therapist.name}
+                    </h4>
+                    <p className="text-[11px] text-salon-clay font-medium truncate mt-0.5">
+                      {therapist.specialty}
+                    </p>
+                  </div>
+                  {isSelected && (
+                    <div className="w-6 h-6 rounded-full bg-salon-clay text-white flex items-center justify-center shrink-0">
+                      <Check className="w-3.5 h-3.5 stroke-[3]" />
+                    </div>
+                  )}
                 </div>
-                <div className="flex-1 min-w-0">
-                  <h4 className="font-serif text-xs font-semibold text-salon-text truncate">
-                    {therapist.name}
-                  </h4>
-                  <p className="text-[11px] text-salon-muted truncate mt-0.5">
-                    {therapist.specialty}
-                  </p>
-                </div>
-                {isSelected && (
-                  <Check className="w-4 h-4 text-salon-clay shrink-0 stroke-[2.5]" />
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Date Selector */}
         <div>
-          <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-2">
-            Pilih Tanggal
+          <label className="block text-xs font-bold text-salon-text mb-2.5">
+            Pilih Tanggal Reservasi
           </label>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
               onClick={() => setSelectedDate(todayStr)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+              className={`px-4 py-2 rounded-full text-xs font-medium transition-all ${
                 selectedDate === todayStr
-                  ? 'bg-salon-text text-white'
-                  : 'bg-salon-subtle/80 text-salon-muted hover:text-salon-text'
+                  ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                  : 'bg-salon-subtle/80 text-salon-muted hover:text-salon-text border border-salon-border/60'
               }`}
             >
               Hari Ini
@@ -433,7 +454,7 @@ export default function BookingForm({
                 d.setDate(d.getDate() + 1);
                 setSelectedDate(d.toISOString().split('T')[0]);
               }}
-              className="px-3 py-1.5 rounded-lg text-xs font-medium bg-salon-subtle/80 text-salon-muted hover:text-salon-text transition"
+              className="px-4 py-2 rounded-full text-xs font-medium bg-salon-subtle/80 text-salon-muted hover:text-salon-text border border-salon-border/60 transition"
             >
               Besok
             </button>
@@ -442,78 +463,63 @@ export default function BookingForm({
               min={todayStr}
               value={selectedDate}
               onChange={(e) => setSelectedDate(e.target.value)}
-              className="px-3 py-1.5 border border-salon-border rounded-lg text-xs font-medium text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
+              className="px-4 py-2 border border-salon-border rounded-full text-xs font-medium text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
             />
           </div>
         </div>
       </section>
 
-      {/* 3. PILIH JAM KUNJUNGAN (ANTI-BENTROK) */}
-      <section className="bg-salon-card rounded-2xl p-5 sm:p-7 border border-salon-border shadow-xs">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-              Langkah 3
-            </span>
-            <h2 className="text-base sm:text-lg font-serif text-salon-text">
-              Pilih Waktu Kunjungan
-            </h2>
-          </div>
-
-          <div className="text-[11px] text-salon-muted flex items-center gap-3">
-            <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-salon-card border border-salon-clay"></span>
-              Tersedia
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="w-2.5 h-2.5 rounded-sm bg-salon-subtle border border-salon-border"></span>
-              Terisi
-            </span>
-          </div>
+      {/* 3. PILIH JAM KUNJUNGAN */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+        <div className="mb-5">
+          <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+            LANGKAH 3 DARI 4
+          </span>
+          <h2 className="text-lg sm:text-xl font-bold text-salon-text">
+            Pilih Jam Kunjungan Bebas Bentrok
+          </h2>
+          <p className="text-xs text-salon-muted mt-1">
+            Slot dihitung otomatis berdasarkan durasi {selectedService?.durationMinutes || 60} menit.
+          </p>
         </div>
 
-        {loadingSlots && (
-          <div className="py-8 flex items-center justify-center gap-2 text-xs text-salon-muted">
-            <Loader2 className="w-4 h-4 animate-spin text-salon-clay" />
-            <span>Memeriksa ketersediaan jam...</span>
+        {loadingSlots ? (
+          <div className="py-8 flex flex-col items-center justify-center text-salon-muted gap-2">
+            <Loader2 className="w-6 h-6 animate-spin text-salon-clay" />
+            <span className="text-xs font-medium">Memeriksa ketersediaan jadwal terapis...</span>
           </div>
-        )}
-
-        {!loadingSlots && slotsError && (
-          <div className="p-3.5 rounded-xl bg-salon-subtle text-salon-muted text-xs flex items-center gap-2 border border-salon-border">
-            <Info className="w-4 h-4 shrink-0 text-salon-clay" />
+        ) : slotsError ? (
+          <div className="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 text-amber-800 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{slotsError}</span>
           </div>
-        )}
-
-        {!loadingSlots && !slotsError && (
-          <div className="grid grid-cols-4 sm:grid-cols-6 gap-2">
+        ) : slots.length === 0 ? (
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-slate-600 text-xs text-center">
+            Tidak ada slot waktu tersedia untuk tanggal dan terapis ini. Silakan pilih tanggal atau terapis lain.
+          </div>
+        ) : (
+          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
             {slots.map((slot) => {
               const isSelected = selectedTimeSlot === slot.time;
-              if (!slot.available) {
-                return (
-                  <div
-                    key={slot.time}
-                    title={slot.reason || 'Tidak tersedia'}
-                    className="p-2 rounded-lg bg-salon-subtle/60 text-salon-muted/40 text-center text-xs font-medium select-none cursor-not-allowed border border-transparent line-through"
-                  >
-                    {slot.time}
-                  </div>
-                );
-              }
-
               return (
                 <button
                   key={slot.time}
                   type="button"
+                  disabled={!slot.available}
                   onClick={() => setSelectedTimeSlot(slot.time)}
-                  className={`p-2 rounded-lg text-xs font-medium transition border ${
+                  title={slot.reason}
+                  className={`py-3 px-2 rounded-2xl text-xs font-bold transition-all flex flex-col items-center justify-center gap-0.5 ${
                     isSelected
-                      ? 'bg-salon-clay text-white border-salon-clay shadow-xs'
-                      : 'bg-salon-card text-salon-text border-salon-border hover:border-salon-clay'
+                      ? 'bg-salon-clay text-white shadow-glow-teal ring-2 ring-salon-clay/30 scale-105'
+                      : slot.available
+                      ? 'bg-salon-subtle/50 border border-salon-border text-salon-text hover:border-salon-clay hover:bg-salon-subtle'
+                      : 'bg-slate-50 border border-slate-200/60 text-slate-400 cursor-not-allowed opacity-50'
                   }`}
                 >
-                  {slot.time}
+                  <span>{slot.time}</span>
+                  <span className="text-[9px] font-normal">
+                    {slot.available ? 'Tersedia' : 'Penuh'}
+                  </span>
                 </button>
               );
             })}
@@ -521,108 +527,109 @@ export default function BookingForm({
         )}
       </section>
 
-      {/* 4. DATA PASIEN */}
-      <section className="bg-salon-card rounded-2xl p-5 sm:p-7 border border-salon-border shadow-xs">
-        <div className="mb-4">
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-            Langkah 4
+      {/* 4. DATA PASIEN & KONFIRMASI */}
+      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+        <div className="mb-5">
+          <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+            LANGKAH 4 DARI 4
           </span>
-          <h2 className="text-base sm:text-lg font-serif text-salon-text">
-            Data Kontak Pasien
+          <h2 className="text-lg sm:text-xl font-bold text-salon-text">
+            Data Pasien & Konfirmasi
           </h2>
-          <p className="text-xs text-salon-muted mt-0.5">
-            Cukup cantumkan nama & nomor WhatsApp tanpa perlu membuat akun
+          <p className="text-xs text-salon-muted mt-1">
+            Konfirmasi jadwal dan link reminder akan dikirimkan otomatis ke WhatsApp Anda.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="space-y-4">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
-              Nama Lengkap *
+            <label className="block text-xs font-bold text-salon-text mb-1.5">
+              Nama Lengkap Pasien *
             </label>
-            <input
-              type="text"
-              required
-              placeholder="Nama Anda"
-              value={patientName}
-              onChange={(e) => setPatientName(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-salon-border text-xs text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
-            />
+            <div className="relative">
+              <User className="w-4 h-4 text-salon-muted absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                required
+                value={patientName}
+                onChange={(e) => setPatientName(e.target.value)}
+                placeholder="Contoh: Jessica Anggraini"
+                className="w-full pl-11 pr-4 py-2.5 rounded-full border border-salon-border text-xs text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
+              />
+            </div>
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
-              Nomor WhatsApp *
+            <label className="block text-xs font-bold text-salon-text mb-1.5">
+              Nomor WhatsApp Aktif *
             </label>
-            <input
-              type="tel"
-              required
-              placeholder="0812xxxxxxxx"
-              value={patientPhone}
-              onChange={(e) => setPatientPhone(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-salon-border text-xs text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
-            />
+            <div className="relative">
+              <Phone className="w-4 h-4 text-salon-muted absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="tel"
+                required
+                value={patientPhone}
+                onChange={(e) => setPatientPhone(e.target.value)}
+                placeholder="Contoh: 08123456789 atau 628123456789"
+                className="w-full pl-11 pr-4 py-2.5 rounded-full border border-salon-border text-xs text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
+              />
+            </div>
           </div>
 
-          <div className="sm:col-span-2">
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
-              Catatan / Keluhan Khusus (Opsional)
+          <div>
+            <label className="block text-xs font-bold text-salon-text mb-1.5">
+              Catatan Khusus / Keluhan Kulit (Opsional)
             </label>
-            <input
-              type="text"
-              placeholder="Misal: Kulit sensitif pada bahan tertentu..."
+            <textarea
+              rows={2}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-salon-border text-xs text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
+              placeholder="Contoh: Kulit sedang sensitif dan kemerahan, ada alergi alkohol"
+              className="w-full px-4 py-2.5 rounded-2xl border border-salon-border text-xs text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
             />
           </div>
         </div>
-      </section>
 
-      {/* ERROR NOTICE */}
-      {submitError && (
-        <div className="p-3.5 rounded-xl bg-salon-clayLight text-salon-clayDark text-xs flex items-center gap-2 border border-salon-clay/30">
-          <AlertCircle className="w-4 h-4 shrink-0" />
-          <span>{submitError}</span>
-        </div>
-      )}
-
-      {/* SUMMARY BAR & SUBMIT BUTTON */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-salon-text text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
-        <div>
-          <span className="text-[10px] uppercase tracking-wider font-medium text-salon-clayLight">
-            Total Perawatan
-          </span>
-          <div className="text-xl font-serif font-bold text-white mt-0.5">
-            {selectedService ? formatRupiah(selectedService.price) : 'Rp 0'}
+        {/* Error Alert */}
+        {submitError && (
+          <div className="mt-4 p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{submitError}</span>
           </div>
-          <p className="text-[11px] text-white/70 mt-0.5">
-            {selectedService?.name || 'Pilih Treatment'} &bull; {selectedTimeSlot ? `${selectedTimeSlot} WIB` : 'Pilih Jam'}
-          </p>
-        </div>
+        )}
 
-        <button
-          type="submit"
-          disabled={submitting || !selectedTimeSlot}
-          className={`w-full sm:w-auto px-6 py-3 rounded-xl text-xs font-semibold tracking-wide transition flex items-center justify-center gap-2 ${
-            submitting || !selectedTimeSlot
-              ? 'bg-white/10 text-white/40 cursor-not-allowed'
-              : 'bg-salon-clay hover:bg-salon-clayDark text-white active:scale-98'
-          }`}
-        >
-          {submitting ? (
-            <>
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-              Menyimpan Reservasi...
-            </>
-          ) : (
-            <>
-              Konfirmasi Reservasi
-              <ArrowRight className="w-3.5 h-3.5" />
-            </>
-          )}
-        </button>
-      </div>
+        {/* Order Summary & Submit Button */}
+        <div className="mt-6 pt-5 border-t border-salon-border/70 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left">
+            <span className="text-[11px] text-salon-muted block font-medium">Total Estimasi</span>
+            <span className="text-xl font-bold text-salon-clay">
+              {selectedService ? formatRupiah(selectedService.price) : 'Rp 0'}
+            </span>
+          </div>
+
+          <button
+            type="submit"
+            disabled={submitting || !selectedTimeSlot}
+            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold tracking-wide transition-all ${
+              submitting || !selectedTimeSlot
+                ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                : 'bg-salon-clay hover:bg-salon-clayDark text-white shadow-glow-teal hover:shadow-lg transform hover:-translate-y-0.5'
+            }`}
+          >
+            {submitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Memproses Reservasi...</span>
+              </>
+            ) : (
+              <>
+                <span>Kirim Reservasi Sekarang</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
+        </div>
+      </section>
     </form>
   );
 }

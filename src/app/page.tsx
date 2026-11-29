@@ -1,32 +1,36 @@
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Calendar, Users, SlidersHorizontal, Store } from 'lucide-react';
+import { ArrowRight, Sparkles, Calendar, Users, SlidersHorizontal, Store, ShieldCheck, Heart } from 'lucide-react';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-salon-bg text-salon-text flex flex-col justify-between">
+    <div className="min-h-screen bg-salon-bg text-salon-text flex flex-col justify-between selection:bg-salon-clay selection:text-white">
       {/* Top Bar */}
-      <header className="border-b border-salon-border bg-salon-card/85 backdrop-blur-sm sticky top-0 z-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-salon-clay text-white flex items-center justify-center font-serif font-bold text-xs">
+      <header className="border-b border-salon-border/80 bg-white/90 backdrop-blur-md sticky top-0 z-40">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-salon-clay to-salon-clayDark text-white flex items-center justify-center font-bold text-sm shadow-glow-teal">
               GL
             </div>
             <div>
-              <span className="font-serif font-bold text-base text-salon-text">GlowLab Aesthetic</span>
-              <span className="block text-[9px] uppercase tracking-widest text-salon-clay font-medium">Boutique Clinic CRM</span>
+              <span className="font-extrabold text-base sm:text-lg text-salon-text tracking-tight">
+                GlowLab Aesthetic
+              </span>
+              <span className="block text-[9px] uppercase tracking-widest text-salon-clay font-bold">
+                Boutique Clinic & Salon Platform
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <Link
               href="/glowlab"
-              className="text-xs font-medium text-salon-muted hover:text-salon-text px-3 py-1.5 rounded-lg transition"
+              className="text-xs font-semibold text-salon-muted hover:text-salon-text px-4 py-2 rounded-full border border-salon-border hover:bg-salon-subtle transition shadow-xs"
             >
-              Lihat Etalase
+              Lihat Etalase Publik
             </Link>
             <Link
               href="/dashboard/jadwal"
-              className="text-xs font-semibold bg-salon-text hover:bg-black text-white px-3.5 py-2 rounded-xl transition"
+              className="text-xs font-bold bg-salon-clay hover:bg-salon-clayDark text-white px-5 py-2.5 rounded-full transition-all shadow-glow-teal hover:shadow-md transform hover:-translate-y-0.5"
             >
               Dashboard Admin
             </Link>
@@ -35,101 +39,119 @@ export default function HomePage() {
       </header>
 
       {/* Hero Section */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20 text-center my-auto">
-        <span className="text-[10px] sm:text-[11px] uppercase tracking-widest font-semibold text-salon-clay inline-block mb-2">
-          Vertical CRM & Booking Platform
-        </span>
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 text-center relative z-10 flex-1 flex flex-col justify-center">
+        {/* Ambient Top Glow */}
+        <div className="absolute top-10 left-1/2 -translate-x-1/2 w-96 h-96 bg-salon-clayLight/60 rounded-full blur-3xl pointer-events-none" />
 
-        <h1 className="text-3xl sm:text-5xl font-serif text-salon-text tracking-tight max-w-2xl mx-auto leading-tight">
-          Sistem Etalase & Reservasi Salon Estetika
-        </h1>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-salon-clay/30 text-salon-clay shadow-xs mb-5">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span className="text-[11px] font-bold uppercase tracking-widest">
+              NEXT-GEN AESTHETIC SALON & CLINIC CRM
+            </span>
+          </div>
 
-        <p className="mt-4 text-xs sm:text-sm text-salon-muted max-w-xl mx-auto leading-relaxed">
-          Kombinasi etalase showcase treatment yang memikat, reservasi mandiri anti-bentrok, serta rekam medis pasca-perawatan dan follow-up WhatsApp berkala.
-        </p>
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold text-salon-text tracking-tight max-w-4xl mx-auto leading-[1.15]">
+            Beauty Care Inspired by{' '}
+            <span className="font-script text-salon-clay font-bold lowercase text-5xl sm:text-7xl md:text-8xl inline-block -rotate-1 ml-1">
+              Natural Life
+            </span>
+          </h1>
 
-        {/* 3 Main Action Cards */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
-          {/* Card 1: Etalase Showcase */}
-          <Link
-            href="/glowlab"
-            className="p-6 rounded-2xl bg-salon-card border border-salon-border hover:border-salon-clay/60 hover:shadow-sm transition flex flex-col justify-between group"
-          >
-            <div>
-              <div className="w-9 h-9 rounded-xl bg-salon-clayLight/60 text-salon-clay flex items-center justify-center mb-3">
-                <Store className="w-4 h-4" />
+          <p className="mt-5 text-sm sm:text-base text-salon-muted max-w-2xl mx-auto leading-relaxed">
+            Sistem terpadu etalase treatment salon estetika, formulir reservasi mandiri anti-bentrok, serta CRM rekam medis pasien terintegrasi WhatsApp.
+          </p>
+
+          {/* 3 Main Action Cards */}
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-5xl mx-auto">
+            {/* Card 1: Etalase Showcase */}
+            <Link
+              href="/glowlab"
+              className="p-8 rounded-3xl bg-white border border-salon-border hover:border-salon-clay/60 hover:shadow-card-soft transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-salon-clayLight/40 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform" />
+
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <Store className="w-6 h-6" />
+                </div>
+                <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+                  KATALOG & SHOWCASE
+                </span>
+                <h3 className="font-extrabold text-xl text-salon-text group-hover:text-salon-clay transition-colors">
+                  Halaman Etalase Publik
+                </h3>
+                <p className="text-xs text-salon-muted mt-2.5 leading-relaxed">
+                  Tampilan etalase modern dengan filter kategori, manfaat untuk awam, durasi, harga Rupiah, dan profil tim spesialis kulit.
+                </p>
               </div>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay block mb-1">
-                Katalog Publik
-              </span>
-              <h3 className="font-serif font-bold text-base text-salon-text group-hover:text-salon-clay transition-colors">
-                Halaman Etalase Salon
-              </h3>
-              <p className="text-xs text-salon-muted mt-2 leading-relaxed">
-                Showcase katalog treatment lengkap dengan deskripsi manfaat untuk awam, durasi, harga, dan profil tim terapis.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-salon-border/60 flex items-center gap-1 text-xs font-semibold text-salon-clay">
-              <span>Jelajahi Etalase</span>
-              <ArrowRight className="w-3.5 h-3.5 transition transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-
-          {/* Card 2: Form Booking Pasien */}
-          <Link
-            href="/book/glowlab"
-            className="p-6 rounded-2xl bg-salon-card border border-salon-border hover:border-salon-clay/60 hover:shadow-sm transition flex flex-col justify-between group"
-          >
-            <div>
-              <div className="w-9 h-9 rounded-xl bg-salon-subtle text-salon-text flex items-center justify-center mb-3">
-                <Calendar className="w-4 h-4" />
+              <div className="mt-6 pt-4 border-t border-salon-border/60 flex items-center gap-1.5 text-xs font-bold text-salon-clay">
+                <span>Jelajahi Etalase GlowLab</span>
+                <ArrowRight className="w-4 h-4 transition transform group-hover:translate-x-1" />
               </div>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-muted block mb-1">
-                Alur Reservasi
-              </span>
-              <h3 className="font-serif font-bold text-base text-salon-text group-hover:text-salon-clay transition-colors">
-                Booking Mandiri Pasien
-              </h3>
-              <p className="text-xs text-salon-muted mt-2 leading-relaxed">
-                Pilih layanan, terapis, dan slot jam kunjungan real-time tanpa risiko double-booking. Cukup input nama & WhatsApp.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-salon-border/60 flex items-center gap-1 text-xs font-semibold text-salon-text">
-              <span>Buka Form Booking</span>
-              <ArrowRight className="w-3.5 h-3.5 transition transform group-hover:translate-x-1" />
-            </div>
-          </Link>
+            </Link>
 
-          {/* Card 3: Dashboard Jadwal & CRM */}
-          <Link
-            href="/dashboard/jadwal"
-            className="p-6 rounded-2xl bg-salon-card border border-salon-border hover:border-salon-clay/60 hover:shadow-sm transition flex flex-col justify-between group"
-          >
-            <div>
-              <div className="w-9 h-9 rounded-xl bg-salon-text text-white flex items-center justify-center mb-3">
-                <Users className="w-4 h-4" />
+            {/* Card 2: Form Booking Pasien */}
+            <Link
+              href="/book/glowlab"
+              className="p-8 rounded-3xl bg-white border border-salon-border hover:border-salon-clay/60 hover:shadow-card-soft transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-salon-clayLight/40 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform" />
+
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-salon-subtle text-salon-text flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <Calendar className="w-6 h-6 text-salon-clay" />
+                </div>
+                <span className="text-[10px] uppercase tracking-widest font-bold text-salon-muted block mb-1">
+                  ALUR RESERVASI INSTAN
+                </span>
+                <h3 className="font-extrabold text-xl text-salon-text group-hover:text-salon-clay transition-colors">
+                  Booking Mandiri Pasien
+                </h3>
+                <p className="text-xs text-salon-muted mt-2.5 leading-relaxed">
+                  Pilih layanan, terapis, dan slot jam real-time tanpa resiko double-booking. Tanpa password, terhubung notifikasi WhatsApp.
+                </p>
               </div>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay block mb-1">
-                Akses Internal
-              </span>
-              <h3 className="font-serif font-bold text-base text-salon-text group-hover:text-salon-clay transition-colors">
-                Dashboard & Mini-CRM
-              </h3>
-              <p className="text-xs text-salon-muted mt-2 leading-relaxed">
-                Kelola antrean reservasi hari ini, catat rekam medis kulit saat selesai, dan follow-up pasien lapsi &gt;30 hari via WhatsApp.
-              </p>
-            </div>
-            <div className="mt-5 pt-3 border-t border-salon-border/60 flex items-center gap-1 text-xs font-semibold text-salon-clay">
-              <span>Masuk Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5 transition transform group-hover:translate-x-1" />
-            </div>
-          </Link>
+              <div className="mt-6 pt-4 border-t border-salon-border/60 flex items-center gap-1.5 text-xs font-bold text-salon-clay">
+                <span>Buka Formulir Booking</span>
+                <ArrowRight className="w-4 h-4 transition transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+
+            {/* Card 3: Dashboard Jadwal & CRM */}
+            <Link
+              href="/dashboard/jadwal"
+              className="p-8 rounded-3xl bg-white border border-salon-border hover:border-salon-clay/60 hover:shadow-card-soft transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-32 h-32 bg-salon-clayLight/40 rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform" />
+
+              <div>
+                <div className="w-12 h-12 rounded-2xl bg-salon-text text-white flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                  <Users className="w-6 h-6 text-salon-clayLight" />
+                </div>
+                <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
+                  INTERNAL KLINIK
+                </span>
+                <h3 className="font-extrabold text-xl text-salon-text group-hover:text-salon-clay transition-colors">
+                  Dashboard & Mini-CRM
+                </h3>
+                <p className="text-xs text-salon-muted mt-2.5 leading-relaxed">
+                  Kelola jadwal antrean hari ini, catat rekam medis kulit saat selesai, dan follow-up pasien lapsi &gt;30 hari via WhatsApp.
+                </p>
+              </div>
+              <div className="mt-6 pt-4 border-t border-salon-border/60 flex items-center gap-1.5 text-xs font-bold text-salon-clay">
+                <span>Masuk ke Dashboard</span>
+                <ArrowRight className="w-4 h-4 transition transform group-hover:translate-x-1" />
+              </div>
+            </Link>
+          </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-salon-border/60 py-6 text-center text-xs text-salon-muted/70">
-        AestheticCRM &bull; Boutique Clinic Showcase & Appointment Platform
+      <footer className="border-t border-salon-border/80 bg-white py-8 text-center text-xs text-salon-muted">
+        <p className="font-bold text-salon-text">AestheticCRM &bull; Luminous Beauty & Salon Management Platform</p>
+        <p className="mt-1 text-[11px]">Designed with Fresh Natural Turquoise Theme</p>
       </footer>
     </div>
   );

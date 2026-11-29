@@ -10,24 +10,35 @@ const config: Config = {
     extend: {
       colors: {
         salon: {
-          bg: '#FAF7F4',        // Warm linen / alabaster
+          bg: '#F6FCFC',        // Luminous soft ice / alabaster
           card: '#FFFFFF',      // Pure soft white
-          subtle: '#F4EFEB',    // Gentle warm sand
-          border: '#EAE4DC',    // Delicate warm border
-          borderLight: '#F0EBE5',
-          text: '#2D2826',      // Deep warm charcoal
-          muted: '#7A716B',     // Warm stone muted
-          clay: '#A26E5B',      // Warm terracotta / clay rose (salon signature)
-          clayDark: '#8A5846',  // Hover state
-          clayLight: '#F7EDE8', // Soft blush tint
-          sage: '#5F7367',      // Soothing herbal/botanical green
-          sageLight: '#EEF3F0',
-          sand: '#D9CFC4',
+          subtle: '#EBF6F6',    // Light mint / ice tint
+          border: '#DFECEE',    // Delicate cyan-tinted border
+          borderLight: '#EDF5F6',
+          text: '#16222F',      // Deep slate / dark navy charcoal
+          muted: '#5F738A',     // Refined slate muted
+          clay: '#00B5B8',      // Radiant Turquoise (reference image signature)
+          clayDark: '#009699',  // Deep teal hover
+          clayLight: '#E0F8F7', // Soft cyan glow
+          sage: '#10B981',      // Fresh botanical emerald
+          sageLight: '#ECFDF5',
+          sand: '#D4E6E8',
+          teal: '#00B5B8',
+          tealDark: '#009699',
+          tealLight: '#E0F8F7',
+          lavender: '#F4EFFE',
+          sky: '#EDF5FE',
+          mint: '#20C997',
         },
       },
       fontFamily: {
-        serif: ['Georgia', 'Garamond', 'Palatino', 'serif'],
-        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        sans: ['var(--font-sans)', '"Plus Jakarta Sans"', 'Inter', '-apple-system', 'sans-serif'],
+        serif: ['var(--font-serif)', '"Playfair Display"', 'Georgia', 'serif'],
+        script: ['var(--font-script)', 'Caveat', '"Playfair Display"', 'cursive'],
+      },
+      boxShadow: {
+        'glow-teal': '0 4px 20px -2px rgba(0, 181, 184, 0.25)',
+        'card-soft': '0 10px 30px -5px rgba(22, 34, 47, 0.05)',
       },
     },
   },
