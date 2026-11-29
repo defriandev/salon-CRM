@@ -98,13 +98,13 @@ export default async function PublicBookingPage({ params, searchParams }: Props)
         </div>
 
         {/* Page Hero Banner */}
-        <div className="mb-8 text-center max-w-xl mx-auto">
+        <div className="animate-fade-up mb-8 text-center max-w-xl mx-auto">
           <span className="text-[11px] font-bold uppercase tracking-widest text-salon-clay block mb-1">
             APPOINTMENT BOOKING
           </span>
           <h2 className="text-2xl sm:text-4xl font-extrabold text-salon-text tracking-tight">
             Reservasi Jadwal{' '}
-            <span className="font-script text-salon-clay font-bold text-3xl sm:text-5xl inline-block">
+            <span className="font-script text-salon-clay font-bold text-3xl sm:text-5xl inline-block hover:scale-105 transition-transform">
               Perawatan
             </span>
           </h2>

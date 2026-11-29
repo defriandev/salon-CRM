@@ -203,8 +203,8 @@ export default function BookingForm({
     )}`;
 
     return (
-      <div className="bg-white rounded-3xl p-6 sm:p-10 border border-salon-border shadow-card-soft max-w-lg mx-auto text-center relative overflow-hidden animate-in fade-in zoom-in-95 duration-300">
-        <div className="w-16 h-16 rounded-3xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-4 shadow-glow-teal">
+      <div className="animate-scale-in bg-white rounded-3xl p-6 sm:p-10 border border-salon-border shadow-card-soft max-w-lg mx-auto text-center relative overflow-hidden">
+        <div className="w-16 h-16 rounded-3xl bg-salon-clayLight text-salon-clay flex items-center justify-center mx-auto mb-4 shadow-glow-teal animate-bounce">
           <Check className="w-8 h-8 stroke-[2.5]" />
         </div>
 
@@ -285,10 +285,32 @@ export default function BookingForm({
     );
   }
 
+  // Calculate live booking progress (1-4 steps)
+  const progressCount =
+    (selectedServiceId ? 1 : 0) +
+    (selectedTherapistId && selectedDate ? 1 : 0) +
+    (selectedTimeSlot ? 1 : 0) +
+    (patientName.trim() && patientPhone.trim().length >= 9 ? 1 : 0);
+  const progressPercent = Math.round((progressCount / 4) * 100);
+
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
+      {/* Live Progress Bar */}
+      <div className="animate-fade-up bg-white rounded-2xl p-4 border border-salon-border shadow-xs">
+        <div className="flex items-center justify-between text-xs font-semibold mb-2">
+          <span className="text-salon-text">Kelengkapan Reservasi</span>
+          <span className="text-salon-clay">{progressPercent}% selesai</span>
+        </div>
+        <div className="h-2 w-full bg-salon-subtle rounded-full overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-salon-clay to-salon-mint rounded-full transition-all duration-500 ease-out"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+      </div>
+
       {/* 1. PILIH LAYANAN */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+      <section className="animate-fade-up delay-100 bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
         <div className="flex items-center justify-between mb-5">
           <div>
             <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
@@ -341,10 +363,10 @@ export default function BookingForm({
               <div
                 key={service.id}
                 onClick={() => setSelectedServiceId(service.id)}
-                className={`cursor-pointer p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+                className={`cursor-pointer p-5 rounded-2xl border transition-all duration-300 flex flex-col justify-between hover:-translate-y-0.5 active:scale-[0.99] ${
                   isSelected
                     ? 'border-salon-clay bg-salon-clayLight/40 ring-2 ring-salon-clay/30 shadow-xs'
-                    : 'border-salon-border hover:border-salon-clay/40 bg-white'
+                    : 'border-salon-border hover:border-salon-clay/40 hover:shadow-card-soft bg-white'
                 }`}
               >
                 <div>
@@ -380,7 +402,7 @@ export default function BookingForm({
       </section>
 
       {/* 2. PILIH TERAPIS & TANGGAL */}
-      <section className="bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
+      <section className="animate-fade-up delay-200 bg-white rounded-3xl p-6 sm:p-8 border border-salon-border shadow-xs">
         <div className="mb-5">
           <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block mb-1">
             LANGKAH 2 DARI 4
@@ -402,10 +424,10 @@ export default function BookingForm({
                 <div
                   key={therapist.id}
                   onClick={() => setSelectedTherapistId(therapist.id)}
-                  className={`cursor-pointer p-4 rounded-2xl border transition-all duration-200 flex items-center gap-3.5 ${
+                  className={`cursor-pointer p-4 rounded-2xl border transition-all duration-300 flex items-center gap-3.5 hover:-translate-y-0.5 active:scale-[0.98] ${
                     isSelected
                       ? 'border-salon-clay bg-salon-clayLight/40 ring-2 ring-salon-clay/30 shadow-xs'
-                      : 'border-salon-border hover:border-salon-clay/40 bg-white'
+                      : 'border-salon-border hover:border-salon-clay/40 hover:shadow-card-soft bg-white'
                   }`}
                 >
                   <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-salon-clayLight to-salon-subtle border border-salon-clay/30 flex items-center justify-center font-bold text-xs text-salon-clay shrink-0">
@@ -420,7 +442,7 @@ export default function BookingForm({
                     </p>
                   </div>
                   {isSelected && (
-                    <div className="w-6 h-6 rounded-full bg-salon-clay text-white flex items-center justify-center shrink-0">
+                    <div className="animate-scale-in w-6 h-6 rounded-full bg-salon-clay text-white flex items-center justify-center shrink-0">
                       <Check className="w-3.5 h-3.5 stroke-[3]" />
                     </div>
                   )}
@@ -610,10 +632,10 @@ export default function BookingForm({
           <button
             type="submit"
             disabled={submitting || !selectedTimeSlot}
-            className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold tracking-wide transition-all ${
+            className={`group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full text-xs font-bold tracking-wide transition-all active:scale-95 ${
               submitting || !selectedTimeSlot
                 ? 'bg-slate-200 text-slate-400 cursor-not-allowed'
-                : 'bg-salon-clay hover:bg-salon-clayDark text-white shadow-glow-teal hover:shadow-lg transform hover:-translate-y-0.5'
+                : 'btn-shine bg-salon-clay hover:bg-salon-clayDark text-white shadow-glow-teal hover:shadow-glow-teal-lg transform hover:-translate-y-0.5'
             }`}
           >
             {submitting ? (
@@ -624,7 +646,7 @@ export default function BookingForm({
             ) : (
               <>
                 <span>Kirim Reservasi Sekarang</span>
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
               </>
             )}
           </button>

@@ -45,9 +45,9 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
           <button
             type="button"
             onClick={() => setSelectedCategory('ALL')}
-            className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
+            className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 ${
               selectedCategory === 'ALL'
-                ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                ? 'bg-salon-clay text-white shadow-glow-teal font-semibold scale-[1.02]'
                 : 'bg-white/90 border border-salon-border text-salon-muted hover:text-salon-text hover:border-salon-clay/40 hover:bg-salon-subtle/50'
             }`}
           >
@@ -63,15 +63,15 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-1.5 whitespace-nowrap shadow-xs ${
+                className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap shadow-xs active:scale-95 ${
                   isSelected
-                    ? 'bg-salon-clay text-white shadow-glow-teal font-semibold'
+                    ? 'bg-salon-clay text-white shadow-glow-teal font-semibold scale-[1.02]'
                     : 'bg-white/90 border border-salon-border text-salon-muted hover:text-salon-text hover:border-salon-clay/40 hover:bg-salon-subtle/50'
                 }`}
               >
                 {getCategoryIcon(cat)}
                 <span>{cat}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isSelected ? 'bg-white/20 text-white' : 'bg-salon-subtle text-salon-muted'}`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full transition-colors ${isSelected ? 'bg-white/20 text-white' : 'bg-salon-subtle text-salon-muted'}`}>
                   {count}
                 </span>
               </button>
@@ -80,25 +80,29 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
         </div>
 
         <div className="text-xs text-salon-muted flex items-center gap-2 self-start sm:self-center shrink-0 font-medium">
-          <span className="w-2 h-2 rounded-full bg-salon-clay animate-pulse"></span>
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-salon-clay opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-salon-clay"></span>
+          </span>
           <span>{filteredServices.length} treatment pilihan tersedia</span>
         </div>
       </div>
 
-      {/* Services Grid (Clean rounded cards with radiant teal highlights) */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {filteredServices.map((service) => (
+      {/* Services Grid with staggered entrance on filter change */}
+      <div key={selectedCategory} className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {filteredServices.map((service, idx) => (
           <div
             key={service.id}
-            className="p-6 sm:p-7 rounded-3xl bg-white border border-salon-border/90 hover:border-salon-clay/60 hover:shadow-card-soft transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
+            style={{ animationDelay: `${idx * 80}ms` }}
+            className="animate-fade-up p-6 sm:p-7 rounded-3xl bg-white border border-salon-border/90 hover:border-salon-clay/60 hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between group relative overflow-hidden"
           >
             {/* Ambient Top Glow on Hover */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-salon-clayLight/60 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-125 transition-transform duration-500" />
+            <div className="absolute -top-6 -right-6 w-36 h-36 bg-gradient-to-br from-salon-clayLight/70 to-transparent rounded-full blur-2xl pointer-events-none group-hover:scale-150 transition-transform duration-700" />
 
             <div>
               {/* Badge & Duration */}
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-semibold tracking-wide text-salon-clay bg-salon-clayLight/70 px-3 py-1 rounded-full border border-salon-clay/20 flex items-center gap-1">
+                <span className="text-[11px] font-semibold tracking-wide text-salon-clay bg-salon-clayLight/70 px-3 py-1 rounded-full border border-salon-clay/20 flex items-center gap-1 group-hover:bg-salon-clay group-hover:text-white transition-colors duration-300">
                   {getCategoryIcon(service.category)}
                   {service.category}
                 </span>
@@ -109,7 +113,7 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
               </div>
 
               {/* Title */}
-              <h3 className="text-lg sm:text-xl font-bold text-salon-text group-hover:text-salon-clay transition-colors leading-snug">
+              <h3 className="text-lg sm:text-xl font-bold text-salon-text group-hover:text-salon-clay transition-colors duration-300 leading-snug">
                 {service.name}
               </h3>
 
@@ -133,10 +137,10 @@ export default function ServiceShowcase({ clinicSlug, services }: Props) {
 
               <Link
                 href={`/book/${clinicSlug}?serviceId=${service.id}`}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-semibold tracking-wide transition-all shadow-glow-teal hover:shadow-md transform hover:-translate-y-0.5"
+                className="btn-shine group/btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-salon-clay hover:bg-salon-clayDark text-white text-xs font-semibold tracking-wide transition-all shadow-glow-teal hover:shadow-glow-teal-lg transform hover:-translate-y-0.5 active:scale-95"
               >
                 <span>Pilih Treatment</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />
               </Link>
             </div>
           </div>

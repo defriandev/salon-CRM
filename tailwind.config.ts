@@ -38,7 +38,38 @@ const config: Config = {
       },
       boxShadow: {
         'glow-teal': '0 4px 20px -2px rgba(0, 181, 184, 0.25)',
+        'glow-teal-lg': '0 10px 30px -3px rgba(0, 181, 184, 0.38)',
         'card-soft': '0 10px 30px -5px rgba(22, 34, 47, 0.05)',
+        'card-hover': '0 20px 40px -10px rgba(0, 181, 184, 0.16)',
+      },
+      keyframes: {
+        floatSlow: {
+          '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+          '50%': { transform: 'translateY(-14px) translateX(8px)' },
+        },
+        floatReverse: {
+          '0%, 100%': { transform: 'translateY(0px) translateX(0px)' },
+          '50%': { transform: 'translateY(12px) translateX(-10px)' },
+        },
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(22px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        scaleIn: {
+          '0%': { opacity: '0', transform: 'scale(0.92)' },
+          '100%': { opacity: '1', transform: 'scale(1)' },
+        },
+        shimmerSweep: {
+          '0%': { transform: 'translateX(-120%) skewX(-15deg)' },
+          '100%': { transform: 'translateX(220%) skewX(-15deg)' },
+        },
+      },
+      animation: {
+        'float-slow': 'floatSlow 7s ease-in-out infinite',
+        'float-reverse': 'floatReverse 8s ease-in-out infinite',
+        'fade-up': 'fadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'scale-in': 'scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'shimmer-sweep': 'shimmerSweep 1.2s ease-in-out',
       },
     },
   },
