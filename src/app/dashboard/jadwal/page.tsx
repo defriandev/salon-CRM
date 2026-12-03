@@ -10,6 +10,10 @@ import {
   X,
   Loader2,
   Calendar as CalendarIcon,
+  Sparkles,
+  User,
+  CheckCircle2,
+  AlertCircle,
 } from 'lucide-react';
 
 interface BookingItem {
@@ -152,26 +156,26 @@ export default function JadwalPage() {
   const completedCount = bookings.filter((b) => b.status === 'COMPLETED').length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 animate-fade-up">
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-            Manajemen Jadwal
+          <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay block">
+            MANAJEMEN JADWAL
           </span>
-          <h1 className="text-xl sm:text-2xl font-serif text-salon-text mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-salon-text tracking-tight mt-0.5">
             Jadwal Reservasi Pasien
           </h1>
         </div>
 
         {/* Date Filter Buttons */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={() => setSelectedDate(todayStr)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all active:scale-95 ${
               selectedDate === todayStr
-                ? 'bg-salon-text text-white'
-                : 'bg-salon-card border border-salon-border text-salon-muted hover:text-salon-text'
+                ? 'bg-salon-clay text-white shadow-glow-teal'
+                : 'bg-white border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/60'
             }`}
           >
             Hari Ini
@@ -182,7 +186,7 @@ export default function JadwalPage() {
               d.setDate(d.getDate() + 1);
               setSelectedDate(d.toISOString().split('T')[0]);
             }}
-            className="px-3 py-1.5 rounded-lg text-xs font-medium bg-salon-card border border-salon-border text-salon-muted hover:text-salon-text transition"
+            className="px-4 py-2 rounded-full text-xs font-semibold bg-white border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/60 transition-all active:scale-95"
           >
             Besok
           </button>
@@ -190,33 +194,56 @@ export default function JadwalPage() {
             type="date"
             value={selectedDate}
             onChange={(e) => setSelectedDate(e.target.value)}
-            className="px-2.5 py-1.5 border border-salon-border rounded-lg text-xs font-medium text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
+            className="px-4 py-2 border border-salon-border rounded-full text-xs font-semibold text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
           />
         </div>
       </div>
 
-      {/* Minimal Metric Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="p-4 bg-salon-card rounded-xl border border-salon-border">
-          <span className="text-[11px] text-salon-muted">Total Treatment</span>
-          <div className="text-xl font-serif font-bold text-salon-text mt-0.5">{totalCount}</div>
+      {/* KPI Metric Cards */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="p-5 bg-white rounded-2xl border border-salon-border shadow-xs hover:shadow-card-soft transition-all flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-salon-muted">Total Treatment</span>
+            <div className="text-2xl font-extrabold text-salon-text mt-1">{totalCount}</div>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-salon-subtle text-salon-text flex items-center justify-center shrink-0">
+            <CalendarIcon className="w-5 h-5 text-salon-clay" />
+          </div>
         </div>
-        <div className="p-4 bg-salon-card rounded-xl border border-salon-border">
-          <span className="text-[11px] text-[#916B36]">Perlu Konfirmasi</span>
-          <div className="text-xl font-serif font-bold text-[#916B36] mt-0.5">{pendingCount}</div>
+
+        <div className="p-5 bg-white rounded-2xl border border-salon-border shadow-xs hover:shadow-card-soft transition-all flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-amber-700">Perlu Konfirmasi</span>
+            <div className="text-2xl font-extrabold text-amber-600 mt-1">{pendingCount}</div>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+            <AlertCircle className="w-5 h-5" />
+          </div>
         </div>
-        <div className="p-4 bg-salon-card rounded-xl border border-salon-border">
-          <span className="text-[11px] text-salon-sage">Terkonfirmasi</span>
-          <div className="text-xl font-serif font-bold text-salon-sage mt-0.5">{confirmedCount}</div>
+
+        <div className="p-5 bg-white rounded-2xl border border-salon-border shadow-xs hover:shadow-card-soft transition-all flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-emerald-700">Terkonfirmasi</span>
+            <div className="text-2xl font-extrabold text-emerald-600 mt-1">{confirmedCount}</div>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <CheckCircle2 className="w-5 h-5" />
+          </div>
         </div>
-        <div className="p-4 bg-salon-card rounded-xl border border-salon-border">
-          <span className="text-[11px] text-salon-clay">Selesai Dirawat</span>
-          <div className="text-xl font-serif font-bold text-salon-clay mt-0.5">{completedCount}</div>
+
+        <div className="p-5 bg-white rounded-2xl border border-salon-border shadow-xs hover:shadow-card-soft transition-all flex items-center justify-between">
+          <div>
+            <span className="text-[11px] font-medium text-salon-clay">Selesai Dirawat</span>
+            <div className="text-2xl font-extrabold text-salon-clay mt-1">{completedCount}</div>
+          </div>
+          <div className="w-10 h-10 rounded-2xl bg-salon-clayLight text-salon-clay flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5" />
+          </div>
         </div>
       </div>
 
-      {/* Minimal Status Tabs */}
-      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none border-b border-salon-border">
+      {/* Pill Status Tabs */}
+      <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
         {[
           { label: 'Semua Status', value: 'ALL' },
           { label: 'Pending', value: 'PENDING' },
@@ -227,10 +254,10 @@ export default function JadwalPage() {
           <button
             key={tab.value}
             onClick={() => setSelectedStatus(tab.value)}
-            className={`px-3 py-2 text-xs font-medium transition border-b-2 -mb-[1px] whitespace-nowrap ${
+            className={`px-4 py-2 rounded-full text-xs font-semibold transition-all whitespace-nowrap active:scale-95 ${
               selectedStatus === tab.value
-                ? 'border-salon-clay text-salon-clay font-semibold'
-                : 'border-transparent text-salon-muted hover:text-salon-text'
+                ? 'bg-salon-text text-white shadow-xs'
+                : 'bg-white border border-salon-border text-salon-muted hover:text-salon-text hover:bg-salon-subtle/60'
             }`}
           >
             {tab.label}
@@ -239,22 +266,24 @@ export default function JadwalPage() {
       </div>
 
       {/* Bookings List */}
-      <div className="bg-salon-card rounded-2xl border border-salon-border overflow-hidden">
+      <div className="bg-white rounded-3xl border border-salon-border shadow-xs overflow-hidden">
         {loading ? (
-          <div className="py-14 text-center text-salon-muted text-xs flex flex-col items-center justify-center gap-2">
-            <Loader2 className="w-5 h-5 animate-spin text-salon-clay" />
-            <span>Memuat jadwal antrean...</span>
+          <div className="py-16 text-center text-salon-muted text-xs flex flex-col items-center justify-center gap-2.5">
+            <Loader2 className="w-6 h-6 animate-spin text-salon-clay" />
+            <span className="font-medium">Memuat jadwal antrean...</span>
           </div>
         ) : bookings.length === 0 ? (
-          <div className="py-14 text-center text-salon-muted">
-            <Clock className="w-8 h-8 mx-auto text-salon-sand mb-2" />
-            <p className="text-xs font-medium text-salon-text">Tidak ada jadwal pada tanggal ini</p>
-            <p className="text-[11px] text-salon-muted mt-0.5">
+          <div className="py-16 text-center text-salon-muted">
+            <div className="w-12 h-12 rounded-2xl bg-salon-subtle text-salon-clay flex items-center justify-center mx-auto mb-3">
+              <Clock className="w-6 h-6" />
+            </div>
+            <p className="text-sm font-bold text-salon-text">Tidak ada jadwal pada tanggal ini</p>
+            <p className="text-xs text-salon-muted mt-1">
               Silakan pilih tanggal lain atau buka formulir booking online.
             </p>
           </div>
         ) : (
-          <div className="divide-y divide-salon-border/60">
+          <div className="divide-y divide-salon-border/70">
             {bookings.map((booking) => {
               const start = new Date(booking.startAt);
               const end = new Date(booking.endAt);
@@ -267,72 +296,75 @@ export default function JadwalPage() {
               return (
                 <div
                   key={booking.id}
-                  className="p-4 sm:p-5 hover:bg-salon-subtle/30 transition flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4"
+                  className="p-5 sm:p-6 hover:bg-salon-subtle/25 transition-colors flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5"
                 >
                   {/* Left: Time & Info */}
-                  <div className="flex items-start gap-4 flex-1">
-                    <div className="px-3 py-2 bg-salon-subtle/80 border border-salon-border rounded-xl text-center shrink-0 min-w-[85px]">
-                      <span className="block text-[9px] uppercase tracking-wider font-semibold text-salon-muted">
-                        JAM
+                  <div className="flex items-start gap-4 flex-1 min-w-0">
+                    <div className="px-3.5 py-2.5 bg-salon-subtle border border-salon-border rounded-2xl text-center shrink-0 min-w-[100px]">
+                      <span className="block text-[9px] uppercase tracking-widest font-bold text-salon-clay">
+                        JAM SESI
                       </span>
-                      <span className="text-xs font-semibold text-salon-text">{timeString}</span>
+                      <span className="text-xs font-extrabold text-salon-text mt-0.5 block">
+                        {timeString}
+                      </span>
                     </div>
 
-                    <div className="space-y-1">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-serif font-bold text-salon-text text-sm sm:text-base">
+                    <div className="space-y-2 flex-1 min-w-0">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h3 className="font-bold text-salon-text text-base">
                           {booking.patient.name}
                         </h3>
 
                         {/* Status Pill */}
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-semibold tracking-wide uppercase ${
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wide uppercase ${
                             booking.status === 'PENDING'
-                              ? 'bg-[#FAF3EA] text-[#8C6430] border border-[#ECD9BF]'
+                              ? 'bg-amber-50 text-amber-700 border border-amber-200'
                               : booking.status === 'CONFIRMED'
-                              ? 'bg-salon-sageLight text-salon-sage border border-salon-sage/20'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                               : booking.status === 'COMPLETED'
-                              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                              : 'bg-stone-100 text-stone-500'
+                              ? 'bg-salon-clayLight text-salon-clay border border-salon-clay/30'
+                              : 'bg-slate-100 text-slate-500 border border-slate-200'
                           }`}
                         >
                           {booking.status}
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-2 text-xs text-salon-muted flex-wrap">
-                        <span className="flex items-center gap-1 font-medium text-salon-text">
-                          <Phone className="w-3 h-3 text-salon-muted" />
+                      {/* Structured Metadata Chips */}
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-salon-muted">
+                        <span className="inline-flex items-center gap-1.5 font-medium text-salon-text">
+                          <Phone className="w-3.5 h-3.5 text-salon-clay" />
                           {booking.patient.waPhone}
                         </span>
-                        <span>&bull;</span>
-                        <span className="font-medium text-salon-clay">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-salon-clay bg-salon-clayLight/60 px-2.5 py-0.5 rounded-full">
                           {booking.service.name} ({booking.service.durationMinutes} mnt)
                         </span>
-                        <span>&bull;</span>
-                        <span>Terapis: {booking.therapist.name}</span>
-                        <span>&bull;</span>
-                        <span className="font-semibold text-salon-text">
+                        <span className="inline-flex items-center gap-1.5">
+                          <User className="w-3.5 h-3.5 text-salon-muted" />
+                          {booking.therapist.name}
+                        </span>
+                        <span className="font-bold text-salon-text">
                           {formatRupiah(booking.totalPrice)}
                         </span>
                       </div>
 
                       {booking.notes && (
-                        <p className="text-[11px] text-salon-muted italic">
-                          Catatan: &ldquo;{booking.notes}&rdquo;
+                        <p className="text-xs text-salon-muted bg-salon-subtle/50 px-3 py-1.5 rounded-xl border border-salon-border/50 inline-block">
+                          <span className="font-semibold text-salon-text">Catatan:</span> &ldquo;{booking.notes}&rdquo;
                         </p>
                       )}
 
                       {/* Snippet Rekam Medis */}
                       {booking.status === 'COMPLETED' && booking.treatmentRecord && (
-                        <div className="mt-2 text-xs bg-salon-subtle/50 p-2.5 rounded-lg border border-salon-border/60 text-salon-muted space-y-0.5">
+                        <div className="mt-2 text-xs bg-salon-subtle/60 p-3.5 rounded-2xl border border-salon-border/70 text-salon-muted space-y-1">
                           <div>
                             <strong className="text-salon-text">Hasil:</strong> {booking.treatmentRecord.skinCondition}
                           </div>
                           <div>
                             <strong className="text-salon-text">Produk:</strong> {booking.treatmentRecord.productsUsed}
                           </div>
-                          <div className="text-[10px] text-salon-clay font-medium">
+                          <div className="text-[11px] text-salon-clay font-semibold pt-0.5">
                             Follow-Up WA Dijadwalkan: +{booking.treatmentRecord.nextVisitDays} hari
                           </div>
                         </div>
@@ -347,15 +379,15 @@ export default function JadwalPage() {
                         <button
                           onClick={() => handleQuickStatusChange(booking.id, 'CONFIRMED')}
                           disabled={actionLoading === booking.id}
-                          className="px-3 py-1.5 bg-salon-text hover:bg-black text-white rounded-lg text-xs font-medium transition flex items-center gap-1"
+                          className="btn-shine px-4 py-2 bg-salon-text hover:bg-slate-800 text-white rounded-full text-xs font-semibold transition flex items-center gap-1.5 shadow-xs active:scale-95"
                         >
-                          <Check className="w-3 h-3" />
+                          <Check className="w-3.5 h-3.5" />
                           Konfirmasi
                         </button>
                         <button
                           onClick={() => handleQuickStatusChange(booking.id, 'CANCELLED')}
                           disabled={actionLoading === booking.id}
-                          className="px-2.5 py-1.5 text-xs text-salon-muted hover:text-rose-600 transition"
+                          className="px-3.5 py-2 rounded-full text-xs font-medium text-salon-muted hover:text-rose-600 hover:bg-rose-50 transition"
                         >
                           Batalkan
                         </button>
@@ -366,15 +398,15 @@ export default function JadwalPage() {
                       <>
                         <button
                           onClick={() => handleOpenCompleteModal(booking)}
-                          className="px-3 py-1.5 bg-salon-clay hover:bg-salon-clayDark text-white rounded-lg text-xs font-medium transition flex items-center gap-1"
+                          className="btn-shine px-4 py-2 bg-salon-clay hover:bg-salon-clayDark text-white rounded-full text-xs font-semibold transition flex items-center gap-1.5 shadow-glow-teal active:scale-95"
                         >
-                          <Check className="w-3 h-3" />
+                          <Check className="w-3.5 h-3.5" />
                           Selesai & Catat Rekam Medis
                         </button>
                         <button
                           onClick={() => handleQuickStatusChange(booking.id, 'CANCELLED')}
                           disabled={actionLoading === booking.id}
-                          className="px-2.5 py-1.5 text-xs text-salon-muted hover:text-rose-600 transition"
+                          className="px-3.5 py-2 rounded-full text-xs font-medium text-salon-muted hover:text-rose-600 hover:bg-rose-50 transition"
                         >
                           Batalkan
                         </button>
@@ -384,15 +416,17 @@ export default function JadwalPage() {
                     {booking.status === 'COMPLETED' && (
                       <button
                         onClick={() => handleOpenCompleteModal(booking)}
-                        className="px-3 py-1.5 rounded-lg border border-salon-border text-xs text-salon-muted hover:text-salon-text hover:bg-salon-subtle/50 transition flex items-center gap-1"
+                        className="px-4 py-2 rounded-full border border-salon-border text-xs font-semibold text-salon-text hover:bg-salon-subtle transition flex items-center gap-1.5 active:scale-95"
                       >
-                        <FileText className="w-3 h-3 text-salon-clay" />
+                        <FileText className="w-3.5 h-3.5 text-salon-clay" />
                         Edit Rekam Medis
                       </button>
                     )}
 
                     {booking.status === 'CANCELLED' && (
-                      <span className="text-xs text-salon-muted/60">Dibatalkan</span>
+                      <span className="text-xs font-medium text-salon-muted/60 px-3 py-1.5 bg-slate-50 rounded-full">
+                        Dibatalkan
+                      </span>
                     )}
                   </div>
                 </div>
@@ -404,28 +438,28 @@ export default function JadwalPage() {
 
       {/* TREATMENT RECORD MODAL */}
       {activeModalBooking && (
-        <div className="fixed inset-0 bg-salon-text/30 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-          <div className="bg-salon-card rounded-2xl max-w-lg w-full p-6 border border-salon-border shadow-md animate-in fade-in zoom-in-95">
-            <div className="flex items-start justify-between pb-3 border-b border-salon-border">
+        <div className="fixed inset-0 bg-slate-900/35 backdrop-blur-xs z-50 flex items-center justify-center p-4">
+          <div className="animate-scale-in bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-salon-border shadow-xl">
+            <div className="flex items-start justify-between pb-4 border-b border-salon-border">
               <div>
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-salon-clay">
-                  Rekam Medis Pasca Perawatan
+                <span className="text-[10px] uppercase tracking-widest font-bold text-salon-clay">
+                  REKAM MEDIS PASCA PERAWATAN
                 </span>
-                <h3 className="text-base font-serif font-bold text-salon-text mt-0.5">
+                <h3 className="text-lg font-bold text-salon-text mt-0.5">
                   {activeModalBooking.patient.name} &bull; {activeModalBooking.service.name}
                 </h3>
               </div>
               <button
                 onClick={() => setActiveModalBooking(null)}
-                className="p-1 text-salon-muted hover:text-salon-text"
+                className="p-1.5 rounded-full text-salon-muted hover:text-salon-text hover:bg-salon-subtle transition"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleSubmitCompleteTreatment} className="mt-4 space-y-3.5">
+            <form onSubmit={handleSubmitCompleteTreatment} className="mt-5 space-y-4">
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
+                <label className="block text-xs font-bold text-salon-text mb-1.5">
                   Kondisi Kulit Pasca Treatment *
                 </label>
                 <textarea
@@ -433,12 +467,12 @@ export default function JadwalPage() {
                   rows={2}
                   value={skinCondition}
                   onChange={(e) => setSkinCondition(e.target.value)}
-                  className="w-full px-3 py-2 border border-salon-border rounded-xl text-xs text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
+                  className="w-full px-3.5 py-2.5 border border-salon-border rounded-2xl text-xs text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
+                <label className="block text-xs font-bold text-salon-text mb-1.5">
                   Produk / Serum yang Digunakan *
                 </label>
                 <textarea
@@ -446,12 +480,12 @@ export default function JadwalPage() {
                   rows={2}
                   value={productsUsed}
                   onChange={(e) => setProductsUsed(e.target.value)}
-                  className="w-full px-3 py-2 border border-salon-border rounded-xl text-xs text-salon-text bg-salon-card focus:outline-none focus:border-salon-clay"
+                  className="w-full px-3.5 py-2.5 border border-salon-border rounded-2xl text-xs text-salon-text bg-white focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold uppercase tracking-wider text-salon-muted mb-1">
+                <label className="block text-xs font-bold text-salon-text mb-1.5">
                   Saran Re-treatment / Follow-Up (Hari)
                 </label>
                 <div className="flex items-center gap-3">
@@ -462,26 +496,26 @@ export default function JadwalPage() {
                     required
                     value={nextVisitDays}
                     onChange={(e) => setNextVisitDays(Number(e.target.value))}
-                    className="w-20 px-3 py-2 border border-salon-border rounded-xl text-xs font-semibold text-salon-text bg-salon-card text-center focus:outline-none focus:border-salon-clay"
+                    className="w-20 px-3 py-2 border border-salon-border rounded-2xl text-xs font-bold text-salon-text bg-white text-center focus:outline-none focus:border-salon-clay focus:ring-2 focus:ring-salon-clay/20"
                   />
                   <span className="text-xs text-salon-muted">
-                    WhatsApp follow-up otomatis dijadwalkan pada <strong>+{nextVisitDays} hari</strong>.
+                    WhatsApp follow-up otomatis dijadwalkan pada <strong className="text-salon-clay">+{nextVisitDays} hari</strong>.
                   </span>
                 </div>
               </div>
 
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-salon-border">
+              <div className="pt-4 flex items-center justify-end gap-2.5 border-t border-salon-border">
                 <button
                   type="button"
                   onClick={() => setActiveModalBooking(null)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-medium text-salon-muted hover:text-salon-text transition"
+                  className="px-4 py-2 rounded-full text-xs font-semibold text-salon-muted hover:text-salon-text hover:bg-salon-subtle transition"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={modalSubmitting}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-salon-clay hover:bg-salon-clayDark text-white transition flex items-center gap-1.5"
+                  className="btn-shine px-5 py-2.5 rounded-full text-xs font-bold bg-salon-clay hover:bg-salon-clayDark text-white transition flex items-center gap-1.5 shadow-glow-teal active:scale-95"
                 >
                   {modalSubmitting ? (
                     <>
